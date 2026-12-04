@@ -5,20 +5,77 @@
     "profile": "https://account.qa.hamzalabs.dev",
     "admin": "https://admin.auth.qa.hamzalabs.dev",
     "passkeyRpId": "qa.hamzalabs.dev",
-    "workers": { "auth": "hamza-labs-auth-qa", "admin": "hamza-labs-auth-admin-qa", "profile": "hamza-labs-profile-qa", "auditConsumer": "hamza-labs-audit-consumer-qa" },
-    "d1": { "auth": "hamza-labs-auth-d1-qa", "audit": "hamza-labs-audit-d1-qa" },
-    "kv": ["APP_CONFIG", "AUTH_STORAGE", "TOKEN_REVOCATIONS", "AUTH_THEMES"],
-    "queues": ["hamza-labs-audit-events-qa", "hamza-labs-moderation-actions-qa", "hamza-labs-account-events-qa"]
+    "workers": {
+      "auth": "hamza-labs-auth-qa",
+      "admin": "hamza-labs-auth-admin-qa",
+      "profile": "hamza-labs-profile-qa",
+      "auditConsumer": "hamza-labs-audit-consumer-qa"
+    },
+    "d1": {
+      "auth": "hamza-labs-auth-d1-qa",
+      "audit": "hamza-labs-audit-d1-qa"
+    },
+    "kv": [
+      "APP_CONFIG",
+      "AUTH_STORAGE",
+      "TOKEN_REVOCATIONS",
+      "AUTH_THEMES"
+    ],
+    "queues": [
+      "hamza-labs-audit-events-qa",
+      "hamza-labs-moderation-actions-qa",
+      "hamza-labs-account-events-qa"
+    ],
+    "ids": {
+      "d1": {
+        "hamza-labs-auth-d1-qa": "4956d680-fb96-4714-8c01-d18423c8f801",
+        "hamza-labs-audit-d1-qa": "0347f324-7563-450a-9721-2b78560fa996"
+      },
+      "kv": {
+        "APP_CONFIG": "b524e679a9474919936ecfadf1bf663b",
+        "AUTH_STORAGE": "89f1b2cfa89447ec9db576d0cf4838ab",
+        "TOKEN_REVOCATIONS": "440fb1d1d8814db887361e4f6bce6218",
+        "AUTH_THEMES": "47b9d85b9a26426b83b21b61ba41ab82"
+      },
+      "queues": {
+        "hamza-labs-audit-events-qa": "9c61c681976b4f509bac2cda7dbeefdc",
+        "hamza-labs-audit-events-qa-dlq": "85395db8f00b43a896dfb9ed686aa09b",
+        "hamza-labs-moderation-actions-qa": "f2630eb6272e4eaaaea28733d220649c",
+        "hamza-labs-moderation-actions-qa-dlq": "fab176ee2f4a4e6fb1f2d0bd3a1692fa",
+        "hamza-labs-account-events-qa": "3d60dd3afe2f47b88a75ed2597ed0d0e",
+        "hamza-labs-account-events-qa-dlq": "07d483d9f7c24a35a38a924030f18f62"
+      }
+    },
+    "created": "2026-12-04: D1, KV and queues. Workers, hosts and Worker secrets come with the first QA deploy."
   },
   "production": {
     "issuer": "https://auth.hamzalabs.dev",
     "profile": "https://account.hamzalabs.dev",
     "admin": "https://admin.auth.hamzalabs.dev",
     "passkeyRpId": "hamzalabs.dev",
-    "workers": { "auth": "hamza-labs-auth", "admin": "hamza-labs-auth-admin", "profile": "hamza-labs-profile", "auditConsumer": "hamza-labs-audit-consumer" },
-    "d1": { "auth": "hamza-labs-auth-d1", "audit": "hamza-labs-audit-d1" },
-    "kv": ["APP_CONFIG", "AUTH_STORAGE", "TOKEN_REVOCATIONS", "AUTH_THEMES"],
-    "queues": ["hamza-labs-audit-events", "hamza-labs-moderation-actions", "hamza-labs-account-events"]
+    "workers": {
+      "auth": "hamza-labs-auth",
+      "admin": "hamza-labs-auth-admin",
+      "profile": "hamza-labs-profile",
+      "auditConsumer": "hamza-labs-audit-consumer"
+    },
+    "d1": {
+      "auth": "hamza-labs-auth-d1",
+      "audit": "hamza-labs-audit-d1"
+    },
+    "kv": [
+      "APP_CONFIG",
+      "AUTH_STORAGE",
+      "TOKEN_REVOCATIONS",
+      "AUTH_THEMES"
+    ],
+    "queues": [
+      "hamza-labs-audit-events",
+      "hamza-labs-moderation-actions",
+      "hamza-labs-account-events"
+    ]
   },
-  "auth": { "version": "pinned when AlUmmahNowAuth publishes its deployable packages" }
+  "auth": {
+    "version": "pinned when AlUmmahNowAuth publishes its deployable packages"
+  }
 }
