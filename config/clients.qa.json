@@ -1,0 +1,47 @@
+{
+  "$comment": "Extra QA OAuth clients seeded into hamza-labs-auth-d1-qa alongside Auth Profile and Auth Admin (no secrets here; confidential client secrets are set per environment via rotate-client-secret.ts).",
+  "qa": [
+    {
+      "id": "e9c3a5b1-9f24-4d6e-b735-0f9c4d2a5b03",
+      "name": "Auth Admin (QA)",
+      "grantTypes": ["authorization_code", "refresh_token", "client_credentials"],
+      "scopes": ["openid", "profile", "email", "admin", "admin:users", "admin:roles", "admin:clients"],
+      "redirectUris": [
+        "http://localhost:3303/auth/callback",
+        "http://localhost:5175/auth/callback",
+        "https://admin.auth.qa.hamzalabs.dev/auth/callback"
+      ],
+      "metadata": { "type": "confidential", "env": "qa" }
+    },
+    {
+      "id": "a1f0b2c3-4d5e-4f6a-8b7c-9d0e1f2a3b04",
+      "name": "Tamma Desktop Web (QA)",
+      "grantTypes": ["authorization_code", "refresh_token"],
+      "scopes": ["openid", "profile", "email"],
+      "redirectUris": [
+        "http://localhost:8787/auth/oidc/callback",
+        "https://desktop.qa.tamma.dev/auth/oidc/callback"
+      ],
+      "metadata": {
+        "type": "confidential",
+        "app": "tamma-desktop-web",
+        "env": "qa",
+        "account_events_url": "https://desktop.qa.tamma.dev/auth/oidc/events",
+        "backchannel_logout_uri": "https://desktop.qa.tamma.dev/auth/oidc/backchannel-logout"
+      }
+    },
+    {
+      "id": "b2e1c3d4-5f6a-4b7c-9d8e-0f1a2b3c4d05",
+      "name": "Tamma Desktop (QA)",
+      "grantTypes": ["urn:ietf:params:oauth:grant-type:device_code", "refresh_token"],
+      "scopes": ["openid", "profile", "email", "offline_access"],
+      "redirectUris": [],
+      "metadata": {
+        "type": "public",
+        "app": "tamma-desktop",
+        "env": "qa",
+        "backchannel_logout_uri": "https://desktop.qa.tamma.dev/auth/oidc/backchannel-logout"
+      }
+    }
+  ]
+}

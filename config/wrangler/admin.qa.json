@@ -1,0 +1,43 @@
+{
+  "compatibility_date": "2025-04-19",
+  "name": "hamza-labs-auth-admin-qa",
+  "workers_dev": false,
+  "main": "build/server/index.js",
+  "version_metadata": { "binding": "CF_VERSION_METADATA" },
+  "no_bundle": true,
+  "assets": {
+    "directory": "./build/client",
+    "binding": "ASSETS"
+  },
+  "vars": {
+    "AUTH_SERVER_URL": "https://auth.qa.hamzalabs.dev",
+    "APP_URL": "https://admin.auth.qa.hamzalabs.dev",
+    "ADMIN_CLIENT_ID": "e9c3a5b1-9f24-4d6e-b735-0f9c4d2a5b03",
+    "LOG_LEVEL": "warn",
+    "ACCOUNT_EVENTS": "on"
+  },
+  "kv_namespaces": [
+    { "binding": "AUTH_STORAGE", "id": "89f1b2cfa89447ec9db576d0cf4838ab" }
+  ],
+  "d1_databases": [
+    {
+      "binding": "AUTH_DB",
+      "database_name": "hamza-labs-auth-d1-qa",
+      "database_id": "4956d680-fb96-4714-8c01-d18423c8f801"
+    }
+  ],
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1,
+    "logs": { "enabled": true, "head_sampling_rate": 1, "invocation_logs": false }
+  },
+  "logpush": false,
+  "routes": [
+    {
+      "pattern": "admin.auth.qa.hamzalabs.dev",
+      "zone_name": "hamzalabs.dev",
+      "custom_domain": true
+    }
+  ],
+  "compatibility_flags": ["nodejs_compat", "nodejs_compat_populate_process_env"]
+}
