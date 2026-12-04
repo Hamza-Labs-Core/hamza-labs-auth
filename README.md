@@ -23,7 +23,7 @@ the Auth code comes in pinned by version, so a fix reaches both deployments with
 | Users | Its own: own database, keys, sessions and passkeys (relying party `hamzalabs.dev`). Nothing is shared with Al Ummah Now. |
 | Sign-in | Email and password, email codes, passkeys, device codes for apps. "Continue with Al Ummah Now" links the two kinds of account with the user's consent, and Al Ummah Now offers "Continue with Hamza Labs" the same way. |
 | Email | `Hamza Labs <login@hamzalabs.dev>` |
-| Clients | Lawh, Tamma, CloudFlareCostMonitor, the Zajel admin, Daleel, Saqr and KeyAtlas, added in that order |
+| Clients | Tamma, CloudFlareCostMonitor, the Zajel admin, Daleel, Saqr and KeyAtlas, added in that order |
 
 ## What is here
 

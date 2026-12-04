@@ -5,8 +5,8 @@ an issue or a PR.
 
 ## Cloudflare
 
-Hamza Labs Auth runs in the same Cloudflare account as Lawh, which serves `lawh.hamzalabs.dev`. The
-`hamzalabs.dev` zone is there too, so each host is a plain Workers custom domain and needs no Cloudflare for SaaS.
+Hamza Labs Auth runs in the shared Cloudflare account, which also holds Al Ummah Auth and the
+`hamzalabs.dev` zone, so each host is a plain Workers custom domain and needs no Cloudflare for SaaS.
 
 | Kind | QA | Production |
 |---|---|---|
@@ -15,7 +15,7 @@ Hamza Labs Auth runs in the same Cloudflare account as Lawh, which serves `lawh.
 | D1 | `hamza-labs-auth-d1-qa`, `hamza-labs-audit-d1-qa` | `hamza-labs-auth-d1`, `hamza-labs-audit-d1` |
 | KV | `APP_CONFIG`, `AUTH_STORAGE`, `TOKEN_REVOCATIONS`, `AUTH_THEMES` (one set each) | the same |
 | Queues | `hamza-labs-audit-events-qa`, `hamza-labs-moderation-actions-qa`, `hamza-labs-account-events-qa`, plus dead-letter queues | the same names without `-qa` |
-| Secrets Store | `hamza-labs-auth-secrets` | the same store, prod names |
+| Secrets | Worker secrets (the shared Secrets Store is near its 100-entry limit) | the same |
 
 ## Secret names
 
@@ -29,10 +29,16 @@ Linking: `AUN_LINK_CLIENT_SECRET` holds Hamza Labs Auth's client secret at Al Um
 CI: `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. A package-read token is needed only if GitHub can't grant this
 repository Actions access to the `@al-ummah-now` packages across organizations.
 
+QA's D1, KV and queues exist; their ids are in `config/environments.json`. The Workers, hosts and Worker secrets
+come with the first QA deploy. Production is created separately, after QA works.
+
+D1 is changed only through migrations.
+
 ## Email (Resend)
 
-Add `hamzalabs.dev` as a Resend domain. Its DKIM record (`resend._domainkey`) and its `send.hamzalabs.dev` MX and SPF
-records sit beside the Proton Mail records and don't change them.
+`hamzalabs.dev` already has its Resend records: DKIM at `resend._domainkey`, and MX and SPF on `send.hamzalabs.dev`.
+They sit beside the Proton Mail records (apex MX, SPF and DKIM), which stay as they are. DNS changes here only add
+records.
 
 ## Release flow (planned)
 
