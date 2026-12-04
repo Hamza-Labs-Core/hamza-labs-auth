@@ -1,0 +1,24 @@
+{
+  "$comment": "Hosts and resource names per environment. Resource ids are filled in when the resources are created (docs/SETUP.md); nothing here is secret.",
+  "qa": {
+    "issuer": "https://auth.qa.hamzalabs.dev",
+    "profile": "https://account.qa.hamzalabs.dev",
+    "admin": "https://admin.auth.qa.hamzalabs.dev",
+    "passkeyRpId": "qa.hamzalabs.dev",
+    "workers": { "auth": "hamza-labs-auth-qa", "admin": "hamza-labs-auth-admin-qa", "profile": "hamza-labs-profile-qa", "auditConsumer": "hamza-labs-audit-consumer-qa" },
+    "d1": { "auth": "hamza-labs-auth-d1-qa", "audit": "hamza-labs-audit-d1-qa" },
+    "kv": ["APP_CONFIG", "AUTH_STORAGE", "TOKEN_REVOCATIONS", "AUTH_THEMES"],
+    "queues": ["hamza-labs-audit-events-qa", "hamza-labs-moderation-actions-qa", "hamza-labs-account-events-qa"]
+  },
+  "production": {
+    "issuer": "https://auth.hamzalabs.dev",
+    "profile": "https://account.hamzalabs.dev",
+    "admin": "https://admin.auth.hamzalabs.dev",
+    "passkeyRpId": "hamzalabs.dev",
+    "workers": { "auth": "hamza-labs-auth", "admin": "hamza-labs-auth-admin", "profile": "hamza-labs-profile", "auditConsumer": "hamza-labs-audit-consumer" },
+    "d1": { "auth": "hamza-labs-auth-d1", "audit": "hamza-labs-audit-d1" },
+    "kv": ["APP_CONFIG", "AUTH_STORAGE", "TOKEN_REVOCATIONS", "AUTH_THEMES"],
+    "queues": ["hamza-labs-audit-events", "hamza-labs-moderation-actions", "hamza-labs-account-events"]
+  },
+  "auth": { "version": "pinned when AlUmmahNowAuth publishes its deployable packages" }
+}

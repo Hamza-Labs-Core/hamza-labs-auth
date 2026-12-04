@@ -1,0 +1,32 @@
+{
+  "id": "hamzalabs",
+  "name": { "en": "Hamza Labs", "ar": "مختبرات حمزة" },
+  "nameWithArticle": { "en": "a Hamza Labs" },
+  "site": {
+    "url": "https://hamzalabs.dev",
+    "emailLogoUrl": "https://hamzalabs.dev/apple-touch-icon.png"
+  },
+  "fileSlug": "hamzalabs",
+  "theme": {
+    "defaultThemeId": "hamza-labs",
+    "email": {
+      "light": {
+        "page": "#f5f5f7", "card": "#ffffff", "text": "#0a0a0c", "soft": "#55555f", "line": "#d0d0dc",
+        "link": "#7a5f0e", "button": "#0a0a0c", "buttonText": "#ffffff", "codeBg": "#f7f0d6", "codeLine": "#e4c65b",
+        "codeText": "#0a0a0c", "accent": "#7a5f0e", "warnBg": "#f7f0d6", "warnLine": "#c9a227"
+      },
+      "dark": {
+        "page": "#0a0a0c", "card": "#14141a", "text": "#f5f5f7", "soft": "#a8a8b5", "line": "#2a2a33",
+        "link": "#e4c65b", "button": "#c9a227", "buttonText": "#0a0a0c", "codeBg": "#1c1c24", "codeLine": "#5a5a66",
+        "codeText": "#f1e3a6", "accent": "#e4c65b", "warnBg": "#1c1c24", "warnLine": "#c9a227"
+      },
+      "header": "#0a0a0c",
+      "headerText": "#f5f5f7",
+      "lantern": "#c9a227"
+    }
+  },
+  "email": {
+    "from": "Hamza Labs <login@hamzalabs.dev>",
+    "support": "support@hamzalabs.dev"
+  }
+}
