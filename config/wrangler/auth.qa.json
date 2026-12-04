@@ -89,6 +89,7 @@
     "ACCESS_TOKEN_TTL": "900",
     "SIGNING_KEY_ROTATION_SCHEDULE": "on",
     "ACCOUNT_EVENTS": "on",
+    "ACCOUNT_EVENT_WEBHOOK_URLS": "https://desktop.qa.tamma.dev/auth/oidc/events",
     "CLIENT_REGISTRY_MODE": "enforce",
     "E2E_RUN_USERS": "enabled",
     "E2E_DISPOSABLE_DELETE": "enabled",

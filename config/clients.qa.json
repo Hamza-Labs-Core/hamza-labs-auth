@@ -16,8 +16,8 @@
     {
       "id": "a1f0b2c3-4d5e-4f6a-8b7c-9d0e1f2a3b04",
       "name": "Tamma Desktop Web (QA)",
-      "grantTypes": ["authorization_code", "refresh_token"],
-      "scopes": ["openid", "profile", "email"],
+      "grantTypes": ["authorization_code", "refresh_token", "client_credentials"],
+      "scopes": ["openid", "profile", "email", "account-events:receive"],
       "redirectUris": [
         "http://localhost:8787/auth/oidc/callback",
         "https://desktop.qa.tamma.dev/auth/oidc/callback"
@@ -26,8 +26,10 @@
         "type": "confidential",
         "app": "tamma-desktop-web",
         "env": "qa",
-        "account_events_url": "https://desktop.qa.tamma.dev/auth/oidc/events",
-        "backchannel_logout_uri": "https://desktop.qa.tamma.dev/auth/oidc/backchannel-logout"
+        "events": {
+          "uri": "https://desktop.qa.tamma.dev/auth/oidc/events",
+          "types": ["account-disabled", "account-enabled", "account-purged", "verification"]
+        }
       }
     },
     {
@@ -39,8 +41,7 @@
       "metadata": {
         "type": "public",
         "app": "tamma-desktop",
-        "env": "qa",
-        "backchannel_logout_uri": "https://desktop.qa.tamma.dev/auth/oidc/backchannel-logout"
+        "env": "qa"
       }
     }
   ]
