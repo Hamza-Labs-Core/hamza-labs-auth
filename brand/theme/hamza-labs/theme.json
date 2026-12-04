@@ -62,14 +62,14 @@
         "divider": "#d0d0dc"
       },
       "dark": {
-        "background": "#0a0a0c",
-        "surface": "#14141a",
-        "surfaceRaised": "#1c1c24",
-        "heroStart": "#121216",
-        "heroEnd": "#0a0a0c",
+        "background": "#14161c",
+        "surface": "#20242e",
+        "surfaceRaised": "#2a2f3c",
+        "heroStart": "#1a1d25",
+        "heroEnd": "#14161c",
         "textPrimary": "#f5f5f7",
-        "textSecondary": "#d0d0dc",
-        "textMuted": "#a8a8b5",
+        "textSecondary": "#d6d9e2",
+        "textMuted": "#adb3c2",
         "link": "#e4c65b",
         "successText": "#86efac",
         "errorText": "#ffb4ab",
@@ -79,12 +79,12 @@
         "onPrimaryHover": "#0a0a0c",
         "primaryPressed": "#bd9822",
         "onPrimaryPressed": "#0a0a0c",
-        "primaryDisabled": "#24242c",
-        "onPrimaryDisabled": "#a8a8b5",
+        "primaryDisabled": "#2d3240",
+        "onPrimaryDisabled": "#adb3c2",
         "primaryEdge": "#e4c65b",
         "primarySheen": "#f1e3a6",
         "motif": "#c9a227",
-        "secondary": "#a8a8b5",
+        "secondary": "#adb3c2",
         "onSecondary": "#0a0a0c",
         "verifiedFill": "#166534",
         "onVerifiedFill": "#ffffff",
@@ -96,8 +96,8 @@
         "focusRing": "#e4c65b",
         "focusGlow": "#e4c65b",
         "verifiedIcon": "#86efac",
-        "outline": "#767684",
-        "divider": "#2a2a33"
+        "outline": "#848b9e",
+        "divider": "#363c4d"
       }
     },
     "radius": {
@@ -171,7 +171,7 @@
           "menuHover": "{color.heroStart}"
         },
         "dark": {
-          "bg": "#0d0d10",
+          "bg": "#191c24",
           "border": "{color.divider}",
           "text": "{color.textPrimary}",
           "icon": "{color.textSecondary}",
@@ -738,11 +738,11 @@
   "browser": {
     "themeColor": {
       "light": "#f5f5f7",
-      "dark": "#0a0a0c"
+      "dark": "#14161c"
     },
     "manifest": {
-      "background": "#0a0a0c",
-      "theme": "#0a0a0c"
+      "background": "#14161c",
+      "theme": "#14161c"
     }
   },
   "description": {
@@ -753,7 +753,7 @@
     "card": {
       "background": "{component.form.sectionBg}",
       "radius": "16px",
-      "edge": "0 18px 40px rgb(0 0 0 / 0.28)"
+      "edge": "0 0 0 1px {color.divider}, 0 18px 40px rgb(0 0 0 / 0.32)"
     },
     "background": {
       "light": "{color.background}",
