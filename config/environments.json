@@ -76,6 +76,7 @@
     ]
   },
   "auth": {
-    "version": "pinned when AlUmmahNowAuth publishes its deployable packages"
+    "repo": "Al-Ummah-Now/AlUmmahNowAuth",
+    "commit": "845b4aa3b4804465cbbbd12bf3b4a0f2462086d3"
   }
 }

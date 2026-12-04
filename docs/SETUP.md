@@ -40,8 +40,15 @@ D1 is changed only through migrations.
 They sit beside the Proton Mail records (apex MX, SPF and DKIM), which stay as they are. DNS changes here only add
 records.
 
-## Release flow (planned)
+## Release flow (QA)
 
-1. Al Ummah Auth publishes a version.
-2. A PR here bumps the pinned version. CI checks the brand and builds the Workers with this brand.
-3. Merging deploys QA, then production after the release checks pass. This is the same flow as Al Ummah Auth.
+1. Pin a commit or release tag of `Al-Ummah-Now/AlUmmahNowAuth` in `config/environments.json`.
+2. In that checkout, swap in the Hamza Labs brand and theme:
+   ```bash
+   node --experimental-strip-types scripts/brand/apply.ts \
+     --brand <hamza-labs-auth>/brand/brand.json \
+     --themes <hamza-labs-auth>/brand/theme
+   ```
+3. Bootstrap QA D1 once from the pure DDL snapshot (zero Al Ummah Now clients/roles) with `scripts/brand/d1-bootstrap.ts` + `config/clients.qa.json`.
+4. Deploy the four QA Workers using `config/wrangler/{auth,profile,admin,audit-consumer}.qa.json` and put the QA Worker secrets (`wrangler secret put`).
+5. Production is created and deployed separately after QA passes.

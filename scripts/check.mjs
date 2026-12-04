@@ -1,5 +1,6 @@
-// Zero-dependency checks for the deployment repo: the brand, the theme package and the
-// environment config are complete, consistent and free of anything that belongs elsewhere.
+// Zero-dependency checks for the deployment repo: the brand, the theme package, the
+// environment config, the QA wrangler configs and the QA client seeds are complete,
+// consistent and free of secrets or Al Ummah Now bindings.
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -8,16 +9,36 @@ const read = (p) => JSON.parse(readFileSync(join(root, p), 'utf8'));
 const problems = [];
 const need = (ok, msg) => { if (!ok) problems.push(msg); };
 const HEX = /^#[0-9a-f]{6}$/i;
+const HTTPS = /^https:\/\/[^\s]+$/;
 
 // Brand: every field Auth's Brand type has (packages/ui/src/brand/types.ts in AlUmmahNowAuth).
 const brand = read('brand/brand.json');
 need(/^[a-z0-9]+$/.test(brand.id), 'brand.id: lowercase letters and digits');
 for (const l of ['en', 'ar']) need(typeof brand.name?.[l] === 'string' && brand.name[l].trim(), `brand.name.${l} is missing`);
 need(/^an? /.test(brand.nameWithArticle?.en ?? ''), 'brand.nameWithArticle.en starts with "a " or "an "');
-for (const k of ['url', 'emailLogoUrl']) need(/^https:\/\/[^\s]+$/.test(brand.site?.[k] ?? ''), `brand.site.${k}: an https URL`);
+need(typeof brand.nameWithLam?.ar === 'string' && brand.nameWithLam.ar.trim(), 'brand.nameWithLam.ar is missing');
+for (const k of ['url', 'emailLogoUrl']) need(HTTPS.test(brand.site?.[k] ?? ''), `brand.site.${k}: an https URL`);
 need(/^[a-z0-9-]+$/.test(brand.fileSlug ?? ''), 'brand.fileSlug: lowercase, digits, dashes');
 need(/^[^<>]+ <[^@\s]+@hamzalabs\.dev>$/.test(brand.email?.from ?? ''), 'brand.email.from: "Name <address@hamzalabs.dev>"');
 need(/^[^@\s]+@hamzalabs\.dev$/.test(brand.email?.support ?? ''), 'brand.email.support: an @hamzalabs.dev address');
+
+// Brand hosts, clients, roles, services
+need(brand.hosts?.zone === 'hamzalabs.dev', 'brand.hosts.zone must be hamzalabs.dev');
+for (const k of ['issuer', 'profile', 'admin']) {
+  for (const env of ['production', 'qa']) {
+    need(HTTPS.test(brand.hosts?.auth?.[k]?.[env] ?? ''), `brand.hosts.auth.${k}.${env}: https URL`);
+  }
+}
+need(brand.hosts?.e2eEmailDomain === 'e2e.hamzalabs.dev', 'brand.hosts.e2eEmailDomain must be e2e.hamzalabs.dev');
+for (const k of ['profile', 'admin']) need(typeof brand.clients?.[k] === 'string' && brand.clients[k].length > 0, `brand.clients.${k} missing`);
+for (const k of ['confidential', 'pkceRequired', 'adminNative', 'nativePasskey', 'ageBand']) {
+  need(Array.isArray(brand.clients?.[k]), `brand.clients.${k} must be an array`);
+}
+need(Array.isArray(brand.roles?.staff) && brand.roles.staff.length > 0, 'brand.roles.staff must be non-empty');
+for (const k of ['errorsIngest', 'sitesRegistry', 'videosErase', 'frontChannelLogout', 'invites']) {
+  need(typeof brand.services?.[k] === 'boolean', `brand.services.${k} must be boolean`);
+}
+
 const pal = brand.theme?.email ?? {};
 for (const s of ['light', 'dark']) {
   for (const k of ['page', 'card', 'text', 'soft', 'line', 'link', 'button', 'buttonText', 'codeBg', 'codeLine', 'codeText', 'accent', 'warnBg', 'warnLine']) {
@@ -49,6 +70,41 @@ for (const [name, e] of Object.entries(envs)) {
   need(e.issuer && new URL(e.issuer).hostname.endsWith(e.passkeyRpId), `${name}.passkeyRpId must be a suffix of the issuer host`);
 }
 
+// QA wrangler configs: match environments.json ids, use plain Worker secrets (no Secrets Store), no Al Ummah Now hosts.
+const qa = envs.qa;
+const wranglerFiles = [
+  ['config/wrangler/auth.qa.json', qa.workers.auth, new URL(qa.issuer).hostname],
+  ['config/wrangler/profile.qa.json', qa.workers.profile, new URL(qa.profile).hostname],
+  ['config/wrangler/admin.qa.json', qa.workers.admin, new URL(qa.admin).hostname],
+  ['config/wrangler/audit-consumer.qa.json', qa.workers.auditConsumer, null],
+];
+for (const [file, expectedName, expectedHost] of wranglerFiles) {
+  need(existsSync(join(root, file)), `${file} is missing`);
+  if (!existsSync(join(root, file))) continue;
+  const cfg = read(file);
+  const raw = readFileSync(join(root, file), 'utf8');
+  need(cfg.name === expectedName, `${file}: name "${cfg.name}" must be "${expectedName}"`);
+  need(!cfg.secrets_store_secrets, `${file}: must use plain Worker secrets, not secrets_store_secrets`);
+  need(!/alummahnow/i.test(raw), `${file}: must not reference alummahnow`);
+  if (expectedHost) {
+    need(cfg.routes?.some((r) => r.pattern === expectedHost && r.custom_domain === true), `${file}: missing custom_domain route for ${expectedHost}`);
+  }
+  for (const kv of cfg.kv_namespaces ?? []) {
+    need(qa.ids.kv[kv.binding] === kv.id, `${file}: KV ${kv.binding} id does not match config/environments.json`);
+  }
+  for (const d1 of cfg.d1_databases ?? []) {
+    need(qa.ids.d1[d1.database_name] === d1.database_id, `${file}: D1 ${d1.database_name} id does not match config/environments.json`);
+  }
+}
+
+// QA client seeds: valid structure, no secrets.
+const qaClients = read('config/clients.qa.json').qa;
+need(Array.isArray(qaClients) && qaClients.length >= 3, 'config/clients.qa.json: expected Auth Admin (QA) + Tamma QA clients');
+for (const c of qaClients ?? []) {
+  need(typeof c.id === 'string' && c.id.length > 0 && typeof c.name === 'string' && c.name.length > 0, 'config/clients.qa.json: client requires id and name');
+  need(!('clientSecret' in c) && !('client_secret' in c), `config/clients.qa.json: client ${c.id} must not contain a secret`);
+}
+
 // Nothing that looks like a key or token is committed.
 const walk = (d) => readdirSync(d).flatMap((n) => (n === '.git' || n === 'node_modules' ? [] : statSync(join(d, n)).isDirectory() ? walk(join(d, n)) : [join(d, n)]));
 for (const f of walk(root)) {
@@ -59,4 +115,4 @@ for (const f of walk(root)) {
 
 for (const p of problems) console.error(`FAIL ${p}`);
 if (problems.length) process.exit(1);
-console.log('ok   brand, theme package and environments are complete');
+console.log('ok   brand, theme package, environments, QA wrangler configs and QA clients are complete');

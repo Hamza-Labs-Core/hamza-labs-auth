@@ -2,23 +2,106 @@
   "id": "hamzalabs",
   "name": { "en": "Hamza Labs", "ar": "مختبرات حمزة" },
   "nameWithArticle": { "en": "a Hamza Labs" },
+  "nameWithLam": { "ar": "لمختبرات حمزة" },
   "site": {
     "url": "https://hamzalabs.dev",
     "emailLogoUrl": "https://hamzalabs.dev/apple-touch-icon.png"
+  },
+  "hosts": {
+    "zone": "hamzalabs.dev",
+    "auth": {
+      "issuer": {
+        "production": "https://auth.hamzalabs.dev",
+        "qa": "https://auth.qa.hamzalabs.dev"
+      },
+      "profile": {
+        "production": "https://account.hamzalabs.dev",
+        "qa": "https://account.qa.hamzalabs.dev"
+      },
+      "admin": {
+        "production": "https://admin.auth.hamzalabs.dev",
+        "qa": "https://admin.auth.qa.hamzalabs.dev"
+      }
+    },
+    "platformDomains": ["hamzalabs.dev"],
+    "shortLinkDomains": [],
+    "siteZoneDomains": [],
+    "e2eEmailDomain": "e2e.hamzalabs.dev",
+    "apps": {}
+  },
+  "clients": {
+    "profile": "c4a8d9e2-5b71-4e3a-9c12-7f6a1b8e2d01",
+    "admin": "d7b2f4a9-8e13-4c5d-a624-9e8b3c1f4a02",
+    "confidential": [
+      "d7b2f4a9-8e13-4c5d-a624-9e8b3c1f4a02",
+      "e9c3a5b1-9f24-4d6e-b735-0f9c4d2a5b03",
+      "a1f0b2c3-4d5e-4f6a-8b7c-9d0e1f2a3b04"
+    ],
+    "pkceRequired": [
+      "c4a8d9e2-5b71-4e3a-9c12-7f6a1b8e2d01",
+      "d7b2f4a9-8e13-4c5d-a624-9e8b3c1f4a02",
+      "e9c3a5b1-9f24-4d6e-b735-0f9c4d2a5b03",
+      "a1f0b2c3-4d5e-4f6a-8b7c-9d0e1f2a3b04"
+    ],
+    "adminNative": [],
+    "nativePasskey": [],
+    "ageBand": []
+  },
+  "roles": {
+    "staff": ["super_admin", "admin"],
+    "labelsAr": {
+      "super admin": "مشرف عام",
+      "admin": "مشرف",
+      "member": "عضو"
+    },
+    "descriptionsAr": {
+      "Full system access with all permissions": "صلاحيات النظام الكاملة",
+      "Administrative access": "صلاحيات الإدارة",
+      "Basic member access": "صلاحيات العضو الأساسية"
+    }
+  },
+  "services": {
+    "errorsIngest": false,
+    "sitesRegistry": false,
+    "videosErase": false,
+    "frontChannelLogout": true,
+    "invites": false
   },
   "fileSlug": "hamzalabs",
   "theme": {
     "defaultThemeId": "hamza-labs",
     "email": {
       "light": {
-        "page": "#f5f5f7", "card": "#ffffff", "text": "#0a0a0c", "soft": "#55555f", "line": "#d0d0dc",
-        "link": "#7a5f0e", "button": "#0a0a0c", "buttonText": "#ffffff", "codeBg": "#f7f0d6", "codeLine": "#e4c65b",
-        "codeText": "#0a0a0c", "accent": "#7a5f0e", "warnBg": "#f7f0d6", "warnLine": "#c9a227"
+        "page": "#f5f5f7",
+        "card": "#ffffff",
+        "text": "#0a0a0c",
+        "soft": "#55555f",
+        "line": "#d0d0dc",
+        "link": "#7a5f0e",
+        "button": "#0a0a0c",
+        "buttonText": "#ffffff",
+        "codeBg": "#f7f0d6",
+        "codeLine": "#e4c65b",
+        "codeText": "#0a0a0c",
+        "accent": "#7a5f0e",
+        "warnBg": "#f7f0d6",
+        "warnLine": "#c9a227"
       },
       "dark": {
-        "page": "#0a0a0c", "card": "#14141a", "text": "#f5f5f7", "soft": "#a8a8b5", "line": "#2a2a33",
-        "link": "#e4c65b", "button": "#c9a227", "buttonText": "#0a0a0c", "codeBg": "#1c1c24", "codeLine": "#5a5a66",
-        "codeText": "#f1e3a6", "accent": "#e4c65b", "warnBg": "#1c1c24", "warnLine": "#c9a227"
+        "page": "#0a0a0c",
+        "card": "#14141a",
+        "text": "#f5f5f7",
+        "soft": "#a8a8b5",
+        "line": "#2a2a33",
+        "link": "#e4c65b",
+        "button": "#c9a227",
+        "buttonText": "#0a0a0c",
+        "codeBg": "#1c1c24",
+        "codeLine": "#5a5a66",
+        "codeText": "#f1e3a6",
+        "accent": "#e4c65b",
+        "warnBg": "#1c1c24",
+        "warnLine": "#c9a227"
       },
       "header": "#0a0a0c",
       "headerText": "#f5f5f7",
