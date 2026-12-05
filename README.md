@@ -30,7 +30,7 @@ the Auth code comes in pinned by version, so a fix reaches both deployments with
 | Path | What it holds |
 |---|---|
 | `brand/brand.json` | Names (en, ar), site, email sender and support address, default theme, email palette. Its shape follows `Brand` in Al Ummah Auth's `packages/ui/src/brand/types.ts`. |
-| `brand/theme/hamza-labs/` | The Hamza Labs theme package (format v1): steel and gold on near-black, light and dark, for sign-in, profile, admin and email. |
+| `brand/theme/hamza-labs/` | The Hamza Labs theme package (format v1), in the hamzalabs.dev look: gold on near-black, Cinzel and Inter, gold glass buttons, and the helmet-and-swords picture behind sign-in (a sunlit one in light mode). Light and dark, for sign-in, profile, admin and email. |
 | `config/environments.json` | Hosts, passkey relying party, and Worker, D1, KV and queue names and ids for QA, Stage and Production. No secrets. |
 | `config/wrangler/*.{qa,stage,production}.json` | Wrangler configs for the four Workers across QA, Stage and Production (plain Worker secrets, no Secrets Store bindings). |
 | `config/clients.{qa,stage,production}.json` | Extra OAuth clients per environment (Auth Admin QA/Stage, Tamma Desktop Web & Desktop), no secrets. |

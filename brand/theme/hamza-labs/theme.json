@@ -3,7 +3,7 @@
   "format": "alummahnow.theme-package",
   "formatVersion": 1,
   "id": "hamza-labs",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "name": {
     "en": "Hamza Labs",
     "ar": "مختبرات حمزة"
@@ -24,14 +24,14 @@
     },
     "color": {
       "light": {
-        "background": "#f5f5f7",
+        "background": "#f4f2ed",
         "surface": "#ffffff",
-        "surfaceRaised": "#ececf1",
-        "heroStart": "#ffffff",
-        "heroEnd": "#f5f5f7",
+        "surfaceRaised": "#f8f7f4",
+        "heroStart": "#fbfaf7",
+        "heroEnd": "#f4f2ed",
         "textPrimary": "#0a0a0c",
         "textSecondary": "#2a2a33",
-        "textMuted": "#55555f",
+        "textMuted": "#5e5e6b",
         "link": "#7a5f0e",
         "successText": "#166534",
         "errorText": "#b3261e",
@@ -41,9 +41,9 @@
         "onPrimaryHover": "#ffffff",
         "primaryPressed": "#423105",
         "onPrimaryPressed": "#ffffff",
-        "primaryDisabled": "#d0d0dc",
+        "primaryDisabled": "#e6e0cf",
         "onPrimaryDisabled": "#55555f",
-        "primaryEdge": "#856710",
+        "primaryEdge": "#9a7a1c",
         "primarySheen": "#e4c65b",
         "motif": "#9a7a1c",
         "secondary": "#55555f",
@@ -59,17 +59,17 @@
         "focusGlow": "#856710",
         "verifiedIcon": "#166534",
         "outline": "#6e6e7a",
-        "divider": "#d0d0dc"
+        "divider": "#e6e0cf"
       },
       "dark": {
-        "background": "#14161c",
-        "surface": "#20242e",
-        "surfaceRaised": "#2a2f3c",
-        "heroStart": "#1a1d25",
-        "heroEnd": "#14161c",
+        "background": "#0a0a0c",
+        "surface": "#14141a",
+        "surfaceRaised": "#1c1c24",
+        "heroStart": "#101014",
+        "heroEnd": "#0a0a0c",
         "textPrimary": "#f5f5f7",
-        "textSecondary": "#d6d9e2",
-        "textMuted": "#adb3c2",
+        "textSecondary": "#d0d0dc",
+        "textMuted": "#9a9aa5",
         "link": "#e4c65b",
         "successText": "#86efac",
         "errorText": "#ffb4ab",
@@ -79,7 +79,7 @@
         "onPrimaryHover": "#0a0a0c",
         "primaryPressed": "#bd9822",
         "onPrimaryPressed": "#0a0a0c",
-        "primaryDisabled": "#2d3240",
+        "primaryDisabled": "#24242e",
         "onPrimaryDisabled": "#adb3c2",
         "primaryEdge": "#e4c65b",
         "primarySheen": "#f1e3a6",
@@ -96,16 +96,16 @@
         "focusRing": "#e4c65b",
         "focusGlow": "#e4c65b",
         "verifiedIcon": "#86efac",
-        "outline": "#848b9e",
-        "divider": "#363c4d"
+        "outline": "#6e6e7a",
+        "divider": "#24242e"
       }
     },
     "radius": {
       "none": "0px",
       "sm": "2px",
-      "md": "3px",
-      "lg": "4px",
-      "xl": "6px",
+      "md": "4px",
+      "lg": "6px",
+      "xl": "8px",
       "full": "999px"
     },
     "elevation": {
@@ -171,7 +171,7 @@
           "menuHover": "{color.heroStart}"
         },
         "dark": {
-          "bg": "#191c24",
+          "bg": "#0d0d10",
           "border": "{color.divider}",
           "text": "{color.textPrimary}",
           "icon": "{color.textSecondary}",
@@ -233,31 +233,31 @@
     "buttonPrimary": {
       "colors": {
         "light": {
-          "bg": "{color.primary}",
-          "text": "{color.onPrimary}",
-          "border": "{color.primaryEdge}",
-          "hover": "{color.primaryHover}",
-          "pressed": "{color.primaryPressed}",
+          "bg": "#f7efd6",
+          "text": "#523e08",
+          "border": "#9a7a1c",
+          "hover": "#f1e4bd",
+          "pressed": "#ead9a6",
           "focus": "{color.focusRing}",
           "disabledBg": "{color.primaryDisabled}",
           "disabledText": "{color.onPrimaryDisabled}"
         },
         "dark": {
-          "bg": "{color.primary}",
-          "text": "{color.onPrimary}",
-          "border": "{color.primaryEdge}",
-          "hover": "{color.primaryHover}",
-          "pressed": "{color.primaryPressed}",
+          "bg": "#2d281c",
+          "text": "#e4c65b",
+          "border": "#c9a227",
+          "hover": "#3f361d",
+          "pressed": "#383019",
           "focus": "{color.focusRing}",
           "disabledBg": "{color.primaryDisabled}",
           "disabledText": "{color.onPrimaryDisabled}"
         }
       },
       "style": {
-        "background": "linear-gradient(180deg,color-mix(in srgb,{color.primaryHover} 62%,{color.primary}),{color.primary})",
-        "hover": "{color.primaryHover}",
-        "pressed": "{color.primaryPressed}",
-        "edge": "inset 0 1px 0 color-mix(in srgb,white 44%,transparent),inset 0 0 0 1px color-mix(in srgb,white 14%,transparent)"
+        "background": "linear-gradient(135deg,color-mix(in srgb,{color.motif} 15%,{color.surface}),color-mix(in srgb,{color.motif} 8%,{color.surface}))",
+        "hover": "linear-gradient(135deg,color-mix(in srgb,{color.motif} 25%,{color.surface}),color-mix(in srgb,{color.motif} 15%,{color.surface}))",
+        "pressed": "color-mix(in srgb,{color.motif} 28%,{color.surface})",
+        "edge": "inset 0 0 0 1px color-mix(in srgb,{color.motif} 55%,transparent)"
       }
     },
     "buttonSecondary": {
@@ -428,9 +428,9 @@
     },
     "card": {
       "style": {
-        "background": "linear-gradient(135deg,color-mix(in srgb,white 16%,transparent),transparent 46%),linear-gradient(color-mix(in srgb,{color.surface} 84%,transparent),color-mix(in srgb,{color.surface} 84%,transparent))",
+        "background": "linear-gradient(90deg,transparent,#c9a227 35%,#e4c65b 50%,#c9a227 65%,transparent) top/100% 1px no-repeat,linear-gradient(color-mix(in srgb,{color.surface} 90%,transparent),color-mix(in srgb,{color.surface} 90%,transparent))",
         "border": "linear-gradient(transparent,transparent)",
-        "edge": "inset 0 0 0 1px color-mix(in srgb,white 26%,transparent),inset 0 1px 0 color-mix(in srgb,white 46%,transparent),0 18px 36px -24px rgb(5 40 48/.6)"
+        "edge": "inset 0 0 0 1px rgb(201 162 39/.3),0 24px 60px -24px rgb(0 0 0/.5)"
       }
     },
     "videoCard": {
@@ -709,19 +709,23 @@
   "typography": {
     "pair": "system",
     "latin": [
+      "Inter",
       "system-ui",
       "sans-serif"
     ],
     "arabic": [
+      "Cairo",
       "system-ui",
       "sans-serif"
     ],
     "body": {
       "latin": [
+        "Inter",
         "system-ui",
         "sans-serif"
       ],
       "arabic": [
+        "Cairo",
         "system-ui",
         "sans-serif"
       ]
@@ -737,27 +741,27 @@
   },
   "browser": {
     "themeColor": {
-      "light": "#f5f5f7",
-      "dark": "#14161c"
+      "light": "#f4f2ed",
+      "dark": "#0a0a0c"
     },
     "manifest": {
-      "background": "#14161c",
-      "theme": "#14161c"
+      "background": "#0a0a0c",
+      "theme": "#0a0a0c"
     }
   },
   "description": {
-    "en": "Hamza Labs: steel and gold on near-black, the crest from hamzalabs.dev.",
-    "ar": "مختبرات حمزة: فولاذ وذهب على أسود، مع شعار hamzalabs.dev."
+    "en": "Hamza Labs: gold on near-black, Cinzel and Inter, the crest and helmet.",
+    "ar": "مختبرات حمزة: ذهب على أسود، وخطا Cinzel وInter، والشعار والخوذة."
   },
   "signIn": {
     "card": {
-      "background": "{component.form.sectionBg}",
-      "radius": "16px",
-      "edge": "0 0 0 1px {color.divider}, 0 18px 40px rgb(0 0 0 / 0.32)"
+      "background": "linear-gradient(90deg,transparent,#c9a227 35%,#e4c65b 50%,#c9a227 65%,transparent) top/100% 1px no-repeat,color-mix(in srgb,{color.surface} 90%,transparent)",
+      "radius": "8px",
+      "edge": "0 0 0 1px rgb(201 162 39 / 0.3), 0 24px 60px -24px rgb(0 0 0 / 0.5)"
     },
     "background": {
-      "light": "{color.background}",
-      "dark": "{color.background}"
+      "light": "{asset:assets/pattern.svg} 0 0/96px 96px repeat,linear-gradient(180deg,rgb(244 242 237/.58),rgb(244 242 237/.72)),{asset:assets/signin-light.jpg} center 60%/cover no-repeat,{color.background}",
+      "dark": "{asset:assets/pattern.svg} 0 0/96px 96px repeat,linear-gradient(180deg,rgb(10 10 12/.62),rgb(10 10 12/.86)),{asset:assets/signin-dark.jpg} center 60%/cover no-repeat,{color.background}"
     }
   },
   "x-auth": {
@@ -766,27 +770,44 @@
       "ar": "مختبرات حمزة"
     },
     "radius": "md",
-    "fontImports": [],
+    "fontImports": [
+      "https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600&family=Cairo:wght@400;600;700&display=swap"
+    ],
     "sections": {
       "base": {
         "card.padding": "0 0 1.5rem",
-        "card.blur": "blur(10px)",
+        "card.blur": "blur(12px)",
         "logo.filter": "drop-shadow(0 0 14px rgba(201,162,39,0.35))",
-        "heading.font": "system-ui, sans-serif",
-        "heading.fontAr": "system-ui, sans-serif",
-        "page.backgroundImage": "none",
+        "heading.font": "Cinzel, Georgia, serif",
+        "heading.fontAr": "Cairo, sans-serif",
         "card.width": "min(400px, calc(100vw - 32px))",
         "card.text": "{color.textPrimary}",
         "card.contentPadding": "1.5rem",
-        "title.text": "{color.textPrimary}",
+        "title.text": {
+          "light": "#634b09",
+          "dark": "#e4c65b"
+        },
         "label.text": "{color.textPrimary}",
-        "input.background": "{component.form.inputBg}",
+        "input.background": {
+          "light": "#f8f7f4",
+          "dark": "#0e0e12"
+        },
         "input.text": "{color.textPrimary}",
-        "button.background": "{color.primary}",
-        "button.text": "{color.onPrimary}",
-        "button.radius": "8px",
-        "button.hover": "{color.primaryHover}",
-        "link.text": "{color.link}"
+        "button.background": "linear-gradient(135deg,rgb(201 162 39/.15),rgb(201 162 39/.08))",
+        "button.text": {
+          "light": "#523e08",
+          "dark": "#e4c65b"
+        },
+        "button.radius": "4px",
+        "button.hover": "linear-gradient(135deg,rgb(201 162 39/.25),rgb(201 162 39/.15))",
+        "link.text": "{color.link}",
+        "title.font": "Cinzel, Georgia, serif",
+        "title.fontAr": "Cairo, sans-serif",
+        "input.radius": "4px",
+        "button.shadow": {
+          "light": "inset 0 0 0 1px rgb(154 122 28/.55)",
+          "dark": "inset 0 0 0 1px rgb(201 162 39/.55)"
+        }
       }
     }
   }
