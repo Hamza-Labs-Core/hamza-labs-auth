@@ -42,7 +42,7 @@ the Auth code comes in pinned by version, so a fix reaches both deployments with
 - [x] Owner decisions: a separate deployment, this brand, two-way linking.
 - [x] Al Ummah Auth reads every brand value from its brand config (`BRAND.*`) and supports build-time brand swap (`scripts/brand/apply.ts`) and clean D1 bootstrap (`scripts/brand/d1-bootstrap.ts`), with no behavior change for Al Ummah Now.
 - [x] QA data resources created (2 D1, 4 KV, 3 queues + DLQs); QA wrangler configs and Tamma QA clients prepared.
-- [ ] First QA deploy (`auth.qa.hamzalabs.dev`) with Worker secrets, D1 bootstrap and smoke checks.
+- [x] First QA deploy (`auth.qa.hamzalabs.dev`) with Worker secrets, D1 bootstrap, smoke checks, and live Tamma Desktop Web + Desktop QA E2E verification (`desktop.qa.tamma.dev`).
 - [ ] Production, then linking with Al Ummah Now (QA first).
 
 ## Develop
