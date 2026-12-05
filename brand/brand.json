@@ -12,14 +12,17 @@
     "auth": {
       "issuer": {
         "production": "https://auth.hamzalabs.dev",
+        "stage": "https://auth.stage.hamzalabs.dev",
         "qa": "https://auth.qa.hamzalabs.dev"
       },
       "profile": {
         "production": "https://account.hamzalabs.dev",
+        "stage": "https://account.stage.hamzalabs.dev",
         "qa": "https://account.qa.hamzalabs.dev"
       },
       "admin": {
         "production": "https://admin.auth.hamzalabs.dev",
+        "stage": "https://admin.auth.stage.hamzalabs.dev",
         "qa": "https://admin.auth.qa.hamzalabs.dev"
       }
     },
@@ -35,13 +38,17 @@
     "confidential": [
       "d7b2f4a9-8e13-4c5d-a624-9e8b3c1f4a02",
       "e9c3a5b1-9f24-4d6e-b735-0f9c4d2a5b03",
-      "a1f0b2c3-4d5e-4f6a-8b7c-9d0e1f2a3b04"
+      "f0d4b6c2-0a35-4e7f-8846-1a0d5e3b6c06",
+      "a1f0b2c3-4d5e-4f6a-8b7c-9d0e1f2a3b04",
+      "c3f2d4e5-6a7b-4c8d-9e0f-1a2b3c4d5e07"
     ],
     "pkceRequired": [
       "c4a8d9e2-5b71-4e3a-9c12-7f6a1b8e2d01",
       "d7b2f4a9-8e13-4c5d-a624-9e8b3c1f4a02",
       "e9c3a5b1-9f24-4d6e-b735-0f9c4d2a5b03",
-      "a1f0b2c3-4d5e-4f6a-8b7c-9d0e1f2a3b04"
+      "f0d4b6c2-0a35-4e7f-8846-1a0d5e3b6c06",
+      "a1f0b2c3-4d5e-4f6a-8b7c-9d0e1f2a3b04",
+      "c3f2d4e5-6a7b-4c8d-9e0f-1a2b3c4d5e07"
     ],
     "adminNative": [],
     "nativePasskey": [],

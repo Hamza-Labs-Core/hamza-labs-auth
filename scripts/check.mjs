@@ -25,7 +25,7 @@ need(/^[^@\s]+@hamzalabs\.dev$/.test(brand.email?.support ?? ''), 'brand.email.s
 // Brand hosts, clients, roles, services
 need(brand.hosts?.zone === 'hamzalabs.dev', 'brand.hosts.zone must be hamzalabs.dev');
 for (const k of ['issuer', 'profile', 'admin']) {
-  for (const env of ['production', 'qa']) {
+  for (const env of ['production', 'stage', 'qa']) {
     need(HTTPS.test(brand.hosts?.auth?.[k]?.[env] ?? ''), `brand.hosts.auth.${k}.${env}: https URL`);
   }
 }
@@ -70,39 +70,54 @@ for (const [name, e] of Object.entries(envs)) {
   need(e.issuer && new URL(e.issuer).hostname.endsWith(e.passkeyRpId), `${name}.passkeyRpId must be a suffix of the issuer host`);
 }
 
-// QA wrangler configs: match environments.json ids, use plain Worker secrets (no Secrets Store), no Al Ummah Now hosts.
-const qa = envs.qa;
-const wranglerFiles = [
-  ['config/wrangler/auth.qa.json', qa.workers.auth, new URL(qa.issuer).hostname],
-  ['config/wrangler/profile.qa.json', qa.workers.profile, new URL(qa.profile).hostname],
-  ['config/wrangler/admin.qa.json', qa.workers.admin, new URL(qa.admin).hostname],
-  ['config/wrangler/audit-consumer.qa.json', qa.workers.auditConsumer, null],
-];
-for (const [file, expectedName, expectedHost] of wranglerFiles) {
-  need(existsSync(join(root, file)), `${file} is missing`);
-  if (!existsSync(join(root, file))) continue;
-  const cfg = read(file);
-  const raw = readFileSync(join(root, file), 'utf8');
-  need(cfg.name === expectedName, `${file}: name "${cfg.name}" must be "${expectedName}"`);
-  need(!cfg.secrets_store_secrets, `${file}: must use plain Worker secrets, not secrets_store_secrets`);
-  need(!/alummahnow/i.test(raw), `${file}: must not reference alummahnow`);
-  if (expectedHost) {
-    need(cfg.routes?.some((r) => r.pattern === expectedHost && r.custom_domain === true), `${file}: missing custom_domain route for ${expectedHost}`);
-  }
-  for (const kv of cfg.kv_namespaces ?? []) {
-    need(qa.ids.kv[kv.binding] === kv.id, `${file}: KV ${kv.binding} id does not match config/environments.json`);
-  }
-  for (const d1 of cfg.d1_databases ?? []) {
-    need(qa.ids.d1[d1.database_name] === d1.database_id, `${file}: D1 ${d1.database_name} id does not match config/environments.json`);
+// Wrangler configs per environment: match environments.json ids, use plain Worker secrets (no Secrets Store), no Al Ummah Now hosts.
+for (const envName of ['qa', 'stage', 'production']) {
+  const envCfg = envs[envName];
+  need(Boolean(envCfg?.ids), `environments.${envName}.ids is missing`);
+  if (!envCfg?.ids) continue;
+  const wranglerFiles = [
+    [`config/wrangler/auth.${envName}.json`, envCfg.workers.auth, new URL(envCfg.issuer).hostname],
+    [`config/wrangler/profile.${envName}.json`, envCfg.workers.profile, new URL(envCfg.profile).hostname],
+    [`config/wrangler/admin.${envName}.json`, envCfg.workers.admin, new URL(envCfg.admin).hostname],
+    [`config/wrangler/audit-consumer.${envName}.json`, envCfg.workers.auditConsumer, null],
+  ];
+  for (const [file, expectedName, expectedHost] of wranglerFiles) {
+    need(existsSync(join(root, file)), `${file} is missing`);
+    if (!existsSync(join(root, file))) continue;
+    const cfg = read(file);
+    const raw = readFileSync(join(root, file), 'utf8');
+    need(cfg.name === expectedName, `${file}: name "${cfg.name}" must be "${expectedName}"`);
+    need(!cfg.secrets_store_secrets, `${file}: must use plain Worker secrets, not secrets_store_secrets`);
+    need(!/alummahnow/i.test(raw), `${file}: must not reference alummahnow`);
+    if (envName === 'production') {
+      need(!cfg.vars?.E2E_RUN_USERS && !cfg.vars?.E2E_DISPOSABLE_DELETE, `${file}: production must not enable E2E flags`);
+    }
+    if (expectedHost) {
+      need(cfg.routes?.some((r) => r.pattern === expectedHost && r.custom_domain === true), `${file}: missing custom_domain route for ${expectedHost}`);
+    }
+    for (const kv of cfg.kv_namespaces ?? []) {
+      need(envCfg.ids.kv[kv.binding] === kv.id, `${file}: KV ${kv.binding} id does not match config/environments.json`);
+    }
+    for (const d1 of cfg.d1_databases ?? []) {
+      need(envCfg.ids.d1[d1.database_name] === d1.database_id, `${file}: D1 ${d1.database_name} id does not match config/environments.json`);
+    }
   }
 }
 
-// QA client seeds: valid structure, no secrets.
-const qaClients = read('config/clients.qa.json').qa;
-need(Array.isArray(qaClients) && qaClients.length >= 3, 'config/clients.qa.json: expected Auth Admin (QA) + Tamma QA clients');
-for (const c of qaClients ?? []) {
-  need(typeof c.id === 'string' && c.id.length > 0 && typeof c.name === 'string' && c.name.length > 0, 'config/clients.qa.json: client requires id and name');
-  need(!('clientSecret' in c) && !('client_secret' in c), `config/clients.qa.json: client ${c.id} must not contain a secret`);
+// Client seeds per environment: valid structure, no secrets.
+for (const [envName, minCount] of [['qa', 3], ['stage', 1], ['production', 2]]) {
+  const file = `config/clients.${envName}.json`;
+  need(existsSync(join(root, file)), `${file} is missing`);
+  if (!existsSync(join(root, file))) continue;
+  const list = read(file)[envName];
+  need(Array.isArray(list) && list.length >= minCount, `${file}: expected at least ${minCount} client(s)`);
+  for (const c of list ?? []) {
+    need(typeof c.id === 'string' && c.id.length > 0 && typeof c.name === 'string' && c.name.length > 0, `${file}: client requires id and name`);
+    need(!('clientSecret' in c) && !('client_secret' in c), `${file}: client ${c.id} must not contain a secret`);
+    if (envName === 'production') {
+      need((c.redirectUris ?? []).every((u) => !/localhost|127\.0\.0\.1/.test(u)), `${file}: production client ${c.id} must not allow localhost redirect`);
+    }
+  }
 }
 
 // Nothing that looks like a key or token is committed.

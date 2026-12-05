@@ -1,0 +1,37 @@
+{
+  "name": "hamza-labs-audit-consumer",
+  "main": "src/index.ts",
+  "compatibility_date": "2024-10-11",
+  "workers_dev": false,
+  "d1_databases": [
+    {
+      "binding": "AUDIT_DB",
+      "database_name": "hamza-labs-auth-d1",
+      "database_id": "c72ba65a-714b-47a5-8513-a5017d57dc38"
+    }
+  ],
+  "queues": {
+    "consumers": [
+      {
+        "queue": "hamza-labs-audit-events",
+        "max_batch_size": 50,
+        "max_batch_timeout": 5,
+        "max_retries": 3,
+        "dead_letter_queue": "hamza-labs-audit-events-dlq"
+      },
+      {
+        "queue": "hamza-labs-audit-events-dlq",
+        "max_batch_size": 50,
+        "max_batch_timeout": 5,
+        "max_retries": 3
+      }
+    ]
+  },
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1,
+    "logs": { "enabled": true, "head_sampling_rate": 1, "invocation_logs": false }
+  },
+  "logpush": false,
+  "vars": { "LOG_LEVEL": "warn" }
+}

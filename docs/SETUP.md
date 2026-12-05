@@ -8,14 +8,14 @@ an issue or a PR.
 Hamza Labs Auth runs in the shared Cloudflare account, which also holds Al Ummah Auth and the
 `hamzalabs.dev` zone, so each host is a plain Workers custom domain and needs no Cloudflare for SaaS.
 
-| Kind | QA | Production |
-|---|---|---|
-| Workers | `hamza-labs-auth-qa`, `hamza-labs-auth-admin-qa`, `hamza-labs-profile-qa`, `hamza-labs-audit-consumer-qa` | the same names without `-qa` |
-| Hosts | `auth.qa.hamzalabs.dev`, `account.qa.hamzalabs.dev`, `admin.auth.qa.hamzalabs.dev` | `auth.hamzalabs.dev`, `account.hamzalabs.dev`, `admin.auth.hamzalabs.dev` |
-| D1 | `hamza-labs-auth-d1-qa`, `hamza-labs-audit-d1-qa` | `hamza-labs-auth-d1`, `hamza-labs-audit-d1` |
-| KV | `APP_CONFIG`, `AUTH_STORAGE`, `TOKEN_REVOCATIONS`, `AUTH_THEMES` (one set each) | the same |
-| Queues | `hamza-labs-audit-events-qa`, `hamza-labs-moderation-actions-qa`, `hamza-labs-account-events-qa`, plus dead-letter queues | the same names without `-qa` |
-| Secrets | Worker secrets (the shared Secrets Store is near its 100-entry limit) | the same |
+| Kind | QA | Stage | Production |
+|---|---|---|---|
+| Workers | `hamza-labs-auth-qa`, `hamza-labs-auth-admin-qa`, `hamza-labs-profile-qa`, `hamza-labs-audit-consumer-qa` | `-stage` | no suffix |
+| Hosts | `auth.qa.hamzalabs.dev`, `account.qa.hamzalabs.dev`, `admin.auth.qa.hamzalabs.dev` | `*.stage.hamzalabs.dev` | `auth.hamzalabs.dev`, `account.hamzalabs.dev`, `admin.auth.hamzalabs.dev` |
+| D1 | `hamza-labs-auth-d1-qa`, `hamza-labs-audit-d1-qa` | `-stage` | `hamza-labs-auth-d1`, `hamza-labs-audit-d1` |
+| KV | `APP_CONFIG`, `AUTH_STORAGE`, `TOKEN_REVOCATIONS`, `AUTH_THEMES` (one set each) | the same | the same |
+| Queues | `hamza-labs-audit-events-qa`, `hamza-labs-moderation-actions-qa`, `hamza-labs-account-events-qa`, plus dead-letter queues | `-stage` | no suffix |
+| Secrets | Worker secrets (the shared Secrets Store is near its 100-entry limit) | the same | the same |
 
 ## Secret names
 

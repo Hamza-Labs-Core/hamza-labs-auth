@@ -1,0 +1,17 @@
+{
+  "$comment": "Extra Stage OAuth clients seeded into hamza-labs-auth-d1-stage alongside Auth Profile and Auth Admin (no secrets here; confidential client secrets are set per environment via rotate-client-secret.ts).",
+  "stage": [
+    {
+      "id": "f0d4b6c2-0a35-4e7f-8846-1a0d5e3b6c06",
+      "name": "Auth Admin (Stage)",
+      "grantTypes": ["authorization_code", "refresh_token", "client_credentials"],
+      "scopes": ["openid", "profile", "email", "admin", "admin:users", "admin:roles", "admin:clients"],
+      "redirectUris": [
+        "http://localhost:3303/auth/callback",
+        "http://localhost:5175/auth/callback",
+        "https://admin.auth.stage.hamzalabs.dev/auth/callback"
+      ],
+      "metadata": { "type": "confidential", "env": "stage" }
+    }
+  ]
+}
