@@ -1,0 +1,39 @@
+{
+  "compatibility_date": "2025-04-19",
+  "main": "src/index.ts",
+  "version_metadata": { "binding": "CF_VERSION_METADATA" },
+  "name": "hamza-labs-profile-stage",
+  "upload_source_maps": true,
+  "workers_dev": false,
+  "kv_namespaces": [
+    { "binding": "APP_CONFIG", "id": "8bd4579e59644cfd840a21703fe3ea1f" },
+    { "binding": "AUTH_STORAGE", "id": "3e9f4b808c1749349faa21bfeabe9c14" }
+  ],
+  "d1_databases": [
+    {
+      "binding": "AUTH_DB",
+      "database_name": "hamza-labs-auth-d1-stage",
+      "database_id": "771c459d-7366-460f-907d-a9fc59492808"
+    }
+  ],
+  "vars": {
+    "AUTH_SERVER_URL": "https://auth.stage.hamzalabs.dev",
+    "APP_URL": "https://account.stage.hamzalabs.dev",
+    "APP_ENV": "stage",
+    "LOG_LEVEL": "warn"
+  },
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1,
+    "logs": { "enabled": true, "head_sampling_rate": 1, "invocation_logs": false }
+  },
+  "logpush": false,
+  "routes": [
+    {
+      "pattern": "account.stage.hamzalabs.dev",
+      "zone_name": "hamzalabs.dev",
+      "custom_domain": true
+    }
+  ],
+  "compatibility_flags": ["nodejs_compat"]
+}

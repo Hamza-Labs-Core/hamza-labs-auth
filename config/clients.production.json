@@ -1,0 +1,35 @@
+{
+  "$comment": "Extra production OAuth clients seeded into hamza-labs-auth-d1 alongside Auth Profile and Auth Admin (no secrets here; confidential client secrets are set per environment via rotate-client-secret.ts).",
+  "production": [
+    {
+      "id": "c3f2d4e5-6a7b-4c8d-9e0f-1a2b3c4d5e07",
+      "name": "Tamma Desktop Web",
+      "grantTypes": ["authorization_code", "refresh_token", "client_credentials"],
+      "scopes": ["openid", "profile", "email", "account-events:receive"],
+      "redirectUris": [
+        "https://desktop.tamma.dev/auth/oidc/callback"
+      ],
+      "metadata": {
+        "type": "confidential",
+        "app": "tamma-desktop-web",
+        "env": "production",
+        "events": {
+          "uri": "https://desktop.tamma.dev/auth/oidc/events",
+          "types": ["account-disabled", "account-enabled", "account-purged", "verification"]
+        }
+      }
+    },
+    {
+      "id": "d4a3e5f6-7b8c-4d9e-af01-2b3c4d5e6f08",
+      "name": "Tamma Desktop",
+      "grantTypes": ["urn:ietf:params:oauth:grant-type:device_code", "refresh_token"],
+      "scopes": ["openid", "profile", "email", "offline_access"],
+      "redirectUris": [],
+      "metadata": {
+        "type": "public",
+        "app": "tamma-desktop",
+        "env": "production"
+      }
+    }
+  ]
+}

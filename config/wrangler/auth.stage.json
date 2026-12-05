@@ -1,0 +1,114 @@
+{
+  "compatibility_date": "2024-12-30",
+  "main": "src/index.ts",
+  "name": "hamza-labs-auth-stage",
+  "upload_source_maps": true,
+  "assets": { "directory": "./public", "binding": "ASSETS" },
+  "workers_dev": false,
+  "routes": [
+    {
+      "pattern": "auth.stage.hamzalabs.dev",
+      "zone_name": "hamzalabs.dev",
+      "custom_domain": true
+    }
+  ],
+  "kv_namespaces": [
+    { "binding": "APP_CONFIG", "id": "8bd4579e59644cfd840a21703fe3ea1f" },
+    { "binding": "AUTH_STORAGE", "id": "3e9f4b808c1749349faa21bfeabe9c14" },
+    { "binding": "TOKEN_REVOCATIONS", "id": "89dae6bbc3b74a0c978140dce55d8c8f" },
+    { "binding": "AUTH_THEMES", "id": "978ce21feb3b49c283ad7277f749c667" }
+  ],
+  "d1_databases": [
+    {
+      "binding": "AUTH_DB",
+      "database_name": "hamza-labs-auth-d1-stage",
+      "database_id": "771c459d-7366-460f-907d-a9fc59492808"
+    }
+  ],
+  "ratelimits": [
+    { "name": "PASSWORD_IP_LIMITER", "namespace_id": "4201", "simple": { "limit": 100, "period": 60 } },
+    { "name": "PASSWORD_EMAIL_LIMITER", "namespace_id": "4202", "simple": { "limit": 10, "period": 60 } },
+    { "name": "TOKEN_LIMITER", "namespace_id": "4203", "simple": { "limit": 600, "period": 60 } },
+    { "name": "TOKEN_CLIENT_LIMITER", "namespace_id": "4204", "simple": { "limit": 3000, "period": 60 } },
+    { "name": "SEND_CODE_LIMITER", "namespace_id": "4205", "simple": { "limit": 100, "period": 60 } },
+    { "name": "ADMIN_LIMITER", "namespace_id": "4206", "simple": { "limit": 600, "period": 60 } },
+    { "name": "ADMIN_SENSITIVE_LIMITER", "namespace_id": "4207", "simple": { "limit": 100, "period": 60 } },
+    { "name": "NATIVE_PASSKEY_LIMITER", "namespace_id": "4208", "simple": { "limit": 30, "period": 60 } },
+    { "name": "BIRTH_DATE_LIMITER", "namespace_id": "4209", "simple": { "limit": 5, "period": 60 } },
+    { "name": "ACCOUNT_DELETION_LIMITER", "namespace_id": "4210", "simple": { "limit": 20, "period": 60 } }
+  ],
+  "queues": {
+    "producers": [
+      { "binding": "AUDIT_QUEUE", "queue": "hamza-labs-audit-events-stage" },
+      { "binding": "MODERATION_QUEUE", "queue": "hamza-labs-moderation-actions-stage" },
+      { "binding": "ACCOUNT_EVENTS_QUEUE", "queue": "hamza-labs-account-events-stage" }
+    ],
+    "consumers": [
+      {
+        "queue": "hamza-labs-moderation-actions-stage",
+        "max_batch_size": 5,
+        "max_batch_timeout": 5,
+        "max_retries": 6,
+        "retry_delay": 30,
+        "dead_letter_queue": "hamza-labs-moderation-actions-stage-dlq"
+      },
+      {
+        "queue": "hamza-labs-moderation-actions-stage-dlq",
+        "max_batch_size": 5,
+        "max_batch_timeout": 5,
+        "max_retries": 3
+      },
+      {
+        "queue": "hamza-labs-account-events-stage",
+        "max_batch_size": 5,
+        "max_batch_timeout": 5,
+        "max_retries": 6,
+        "retry_delay": 30,
+        "dead_letter_queue": "hamza-labs-account-events-stage-dlq"
+      },
+      {
+        "queue": "hamza-labs-account-events-stage-dlq",
+        "max_batch_size": 5,
+        "max_batch_timeout": 5,
+        "max_retries": 3
+      }
+    ]
+  },
+  "vars": {
+    "ENVIRONMENT": "stage",
+    "OPENAUTH_ISSUER": "https://auth.stage.hamzalabs.dev",
+    "WEBAUTHN_RP_ID": "stage.hamzalabs.dev",
+    "PROFILE_APP_URL": "https://account.stage.hamzalabs.dev/",
+    "PROFILE_CLIENT_ID": "c4a8d9e2-5b71-4e3a-9c12-7f6a1b8e2d01",
+    "SIGN_IN_FALLBACK_URL": "https://account.stage.hamzalabs.dev/",
+    "ALLOWED_ORIGINS": "*.stage.hamzalabs.dev,https://account.stage.hamzalabs.dev,https://admin.auth.stage.hamzalabs.dev",
+    "FRONTCHANNEL_LOGOUT_URLS": "https://account.stage.hamzalabs.dev/logout,https://admin.auth.stage.hamzalabs.dev/logout",
+    "PASSKEY_PROMPT": "on",
+    "TURNSTILE_MODE": "enforce",
+    "TURNSTILE_SITE_KEY": "1x00000000000000000000AA",
+    "ACCESS_TOKEN_TTL": "900",
+    "SIGNING_KEY_ROTATION_SCHEDULE": "on",
+    "ACCOUNT_EVENTS": "on",
+    "ACCOUNT_EVENT_WEBHOOK_URLS": "",
+    "CLIENT_REGISTRY_MODE": "enforce",
+    "E2E_RUN_USERS": "enabled",
+    "E2E_DISPOSABLE_DELETE": "enabled",
+    "AUDIT_SAMPLE": "auth.login.success=0.1,admin.item.*=0.1",
+    "LOG_LEVEL": "warn"
+  },
+  "triggers": {
+    "crons": ["0 * * * *", "*/10 * * * *"]
+  },
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1,
+    "logs": { "enabled": true, "head_sampling_rate": 1, "invocation_logs": false }
+  },
+  "logpush": false,
+  "analytics_engine_datasets": [
+    { "binding": "AUTH_ANALYTICS", "dataset": "hamza_labs_auth_events_stage" },
+    { "binding": "ABUSE_EVENTS", "dataset": "hamza_labs_abuse_stage" }
+  ],
+  "compatibility_flags": ["nodejs_compat"],
+  "tail_consumers": []
+}

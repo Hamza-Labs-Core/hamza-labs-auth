@@ -31,9 +31,9 @@ the Auth code comes in pinned by version, so a fix reaches both deployments with
 |---|---|
 | `brand/brand.json` | Names (en, ar), site, email sender and support address, default theme, email palette. Its shape follows `Brand` in Al Ummah Auth's `packages/ui/src/brand/types.ts`. |
 | `brand/theme/hamza-labs/` | The Hamza Labs theme package (format v1): steel and gold on near-black, light and dark, for sign-in, profile, admin and email. |
-| `config/environments.json` | Hosts, passkey relying party, and Worker, D1, KV and queue names and QA ids. No secrets. |
-| `config/wrangler/*.qa.json` | QA Wrangler configs for the four Workers (plain Worker secrets, no Secrets Store bindings). |
-| `config/clients.qa.json` | Extra QA OAuth clients (Auth Admin QA, Tamma Desktop Web QA, Tamma Desktop QA), no secrets. |
+| `config/environments.json` | Hosts, passkey relying party, and Worker, D1, KV and queue names and ids for QA, Stage and Production. No secrets. |
+| `config/wrangler/*.{qa,stage,production}.json` | Wrangler configs for the four Workers across QA, Stage and Production (plain Worker secrets, no Secrets Store bindings). |
+| `config/clients.{qa,stage,production}.json` | Extra OAuth clients per environment (Auth Admin QA/Stage, Tamma Desktop Web & Desktop), no secrets. |
 | `docs/SETUP.md` | Resources, DNS, secret names and the release flow. |
 | `scripts/check.mjs` | CI: the brand, theme, environments, QA wrangler configs and QA clients are complete, and nothing secret is committed. |
 
@@ -43,7 +43,8 @@ the Auth code comes in pinned by version, so a fix reaches both deployments with
 - [x] Al Ummah Auth reads every brand value from its brand config (`BRAND.*`) and supports build-time brand swap (`scripts/brand/apply.ts`) and clean D1 bootstrap (`scripts/brand/d1-bootstrap.ts`), with no behavior change for Al Ummah Now.
 - [x] QA data resources created (2 D1, 4 KV, 3 queues + DLQs); QA wrangler configs and Tamma QA clients prepared.
 - [x] First QA deploy (`auth.qa.hamzalabs.dev`) with Worker secrets, D1 bootstrap, smoke checks, and live Tamma Desktop Web + Desktop QA E2E verification (`desktop.qa.tamma.dev`).
-- [ ] Production, then linking with Al Ummah Now (QA first).
+- [x] Stage (`auth.stage.hamzalabs.dev`) and Production (`auth.hamzalabs.dev`) Cloudflare resources, clean D1 bootstrap, all 4 Workers deployed per environment, and crypto secrets configured (pending `RESEND_API_KEY` on Stage/Prod and Prod Turnstile keys to enable live email signup & Turnstile).
+- [ ] Two-way account linking with Al Ummah Now (QA first).
 
 ## Develop
 
