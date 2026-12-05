@@ -5,7 +5,7 @@
   "nameWithLam": { "ar": "لمختبرات حمزة" },
   "site": {
     "url": "https://hamzalabs.dev",
-    "emailLogoUrl": "https://hamzalabs.dev/apple-touch-icon.png"
+    "emailLogoUrl": "https://auth.hamzalabs.dev/icon-192.png"
   },
   "hosts": {
     "zone": "hamzalabs.dev",
