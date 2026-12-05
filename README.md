@@ -43,7 +43,7 @@ the Auth code comes in pinned by version, so a fix reaches both deployments with
 - [x] Al Ummah Auth reads every brand value from its brand config (`BRAND.*`) and supports build-time brand swap (`scripts/brand/apply.ts`) and clean D1 bootstrap (`scripts/brand/d1-bootstrap.ts`), with no behavior change for Al Ummah Now.
 - [x] QA data resources created (2 D1, 4 KV, 3 queues + DLQs); QA wrangler configs and Tamma QA clients prepared.
 - [x] First QA deploy (`auth.qa.hamzalabs.dev`) with Worker secrets, D1 bootstrap, smoke checks, and live Tamma Desktop Web + Desktop QA E2E verification (`desktop.qa.tamma.dev`).
-- [x] Stage (`auth.stage.hamzalabs.dev`) and Production (`auth.hamzalabs.dev`) Cloudflare resources, clean D1 bootstrap, all 4 Workers deployed per environment, and crypto secrets configured (pending `RESEND_API_KEY` on Stage/Prod and Prod Turnstile keys to enable live email signup & Turnstile).
+- [x] Stage (`auth.stage.hamzalabs.dev`) and Production (`auth.hamzalabs.dev`) live (`11/11 ok`), with Prod Turnstile enforced and Tamma Desktop Web + Desktop production OIDC verified end-to-end (`desktop.tamma.dev`).
 - [ ] Two-way account linking with Al Ummah Now (QA first).
 
 ## Develop
