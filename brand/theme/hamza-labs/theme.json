@@ -3,7 +3,7 @@
   "format": "alummahnow.theme-package",
   "formatVersion": 1,
   "id": "hamza-labs",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "name": {
     "en": "Hamza Labs",
     "ar": "مختبرات حمزة"
@@ -807,6 +807,48 @@
         "button.shadow": {
           "light": "inset 0 0 0 1px rgb(154 122 28/.55)",
           "dark": "inset 0 0 0 1px rgb(201 162 39/.55)"
+        }
+      },
+      "profile": {
+        "page.background": {
+          "light": "{asset:assets/pattern.svg} 0 0/96px 96px repeat,linear-gradient(180deg,rgb(244 242 237/.80),#f4f2ed 620px),{asset:assets/signin-light.jpg} center top/100% auto no-repeat,#f4f2ed",
+          "dark": "{asset:assets/pattern.svg} 0 0/96px 96px repeat,linear-gradient(180deg,rgb(10 10 12/.80),#0a0a0c 620px),{asset:assets/signin-dark.jpg} center top/100% auto no-repeat,#0a0a0c"
+        },
+        "card.background": "linear-gradient(90deg,transparent,#c9a227 35%,#e4c65b 50%,#c9a227 65%,transparent) top/100% 1px no-repeat,linear-gradient(color-mix(in srgb,{color.surface} 90%,transparent),color-mix(in srgb,{color.surface} 90%,transparent))",
+        "card.border": "color-mix(in srgb,#c9a227 30%,transparent)",
+        "card.radius": "8px",
+        "card.shadow": "0 24px 60px -24px rgb(0 0 0/.5)",
+        "heading.text": {
+          "light": "#634b09",
+          "dark": "#e4c65b"
+        },
+        "button.background": "linear-gradient(135deg,rgb(201 162 39/.15),rgb(201 162 39/.08))",
+        "button.text": {
+          "light": "#523e08",
+          "dark": "#e4c65b"
+        },
+        "button.border": {
+          "light": "rgb(154 122 28/.55)",
+          "dark": "rgb(201 162 39/.55)"
+        },
+        "button.hover": "linear-gradient(135deg,rgb(201 162 39/.25),rgb(201 162 39/.15))",
+        "button.hoverText": {
+          "light": "#523e08",
+          "dark": "#e4c65b"
+        },
+        "text.font": "Inter, system-ui, sans-serif",
+        "text.fontAr": "Cairo, system-ui, sans-serif",
+        "heading.font": "Cinzel, Georgia, serif",
+        "heading.fontAr": "Cairo, sans-serif",
+        "title.background": {
+          "light": "linear-gradient(90deg,#634b09,#7c5e10 50%,#634b09)",
+          "dark": "linear-gradient(90deg,#c9a227,#f1e3a6 50%,#c9a227)"
+        },
+        "welcome.background": "linear-gradient(135deg,rgb(201 162 39/.14),rgb(201 162 39/.06))",
+        "welcome.border": "color-mix(in srgb,#c9a227 45%,transparent)",
+        "welcome.text": {
+          "light": "#634b09",
+          "dark": "#e4c65b"
         }
       }
     }
