@@ -13,6 +13,7 @@ the Auth code comes in pinned by version, so a fix reaches both deployments with
 <p>
   <img src="docs/signin-dark.png" alt="Hamza Labs sign-in, dark" width="640">
   <img src="docs/signin-light-phone.png" alt="Hamza Labs sign-in, light, phone" width="180">
+  <img src="docs/account-dark.png" alt="Hamza Labs account page, dark" width="640">
 </p>
 
 ## What it is
