@@ -12,6 +12,59 @@
         "https://admin.auth.stage.hamzalabs.dev/auth/callback"
       ],
       "metadata": { "type": "confidential", "env": "stage" }
+    },
+    {
+      "id": "3da0623a-7bd1-5ca0-a090-22b3f7ab1e45",
+      "name": "Maktab Web (Stage)",
+      "grantTypes": ["authorization_code", "refresh_token", "client_credentials"],
+      "scopes": ["openid", "profile", "email", "account-events:receive"],
+      "redirectUris": [
+        "http://localhost:8787/auth/callback",
+        "http://localhost:3000/auth/callback",
+        "https://me.maktab.stage.hamzalabs.dev/auth/callback",
+        "https://eu.maktab.stage.hamzalabs.dev/auth/callback",
+        "https://us.maktab.stage.hamzalabs.dev/auth/callback"
+      ],
+      "metadata": {
+        "type": "confidential",
+        "app": "maktab-web",
+        "env": "stage",
+        "events": {
+          "uri": "https://events.maktab.stage.hamzalabs.dev/auth/oidc/events",
+          "types": ["account-disabled", "account-enabled", "account-purged", "verification"]
+        }
+      }
+    },
+    {
+      "id": "7fb6bb57-a761-554c-82a9-945539873b95",
+      "name": "Maktab Desktop (Stage)",
+      "grantTypes": ["authorization_code", "refresh_token", "urn:ietf:params:oauth:grant-type:device_code"],
+      "scopes": ["openid", "profile", "email", "offline_access"],
+      "redirectUris": [
+        "http://127.0.0.1/oauth/callback",
+        "http://[::1]/oauth/callback",
+        "dev.hamzalabs.maktab:/auth/callback"
+      ],
+      "metadata": {
+        "type": "public",
+        "app": "maktab-desktop",
+        "env": "stage"
+      }
+    },
+    {
+      "id": "589103e4-3b7c-597a-ae88-979997880819",
+      "name": "Maktab Mobile (Stage)",
+      "grantTypes": ["authorization_code", "refresh_token"],
+      "scopes": ["openid", "profile", "email", "offline_access"],
+      "redirectUris": [
+        "https://maktab.stage.hamzalabs.dev/app/auth/callback",
+        "dev.hamzalabs.maktab:/auth/callback"
+      ],
+      "metadata": {
+        "type": "public",
+        "app": "maktab-mobile",
+        "env": "stage"
+      }
     }
   ]
 }

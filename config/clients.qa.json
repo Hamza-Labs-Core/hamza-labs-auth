@@ -43,6 +43,59 @@
         "app": "tamma-desktop",
         "env": "qa"
       }
+    },
+    {
+      "id": "d5f3e0f8-96bf-5421-8aa3-dfea26d18df1",
+      "name": "Maktab Web (QA)",
+      "grantTypes": ["authorization_code", "refresh_token", "client_credentials"],
+      "scopes": ["openid", "profile", "email", "account-events:receive"],
+      "redirectUris": [
+        "http://localhost:8787/auth/callback",
+        "http://localhost:3000/auth/callback",
+        "https://me.maktab.qa.hamzalabs.dev/auth/callback",
+        "https://eu.maktab.qa.hamzalabs.dev/auth/callback",
+        "https://us.maktab.qa.hamzalabs.dev/auth/callback"
+      ],
+      "metadata": {
+        "type": "confidential",
+        "app": "maktab-web",
+        "env": "qa",
+        "events": {
+          "uri": "https://events.maktab.qa.hamzalabs.dev/auth/oidc/events",
+          "types": ["account-disabled", "account-enabled", "account-purged", "verification"]
+        }
+      }
+    },
+    {
+      "id": "9fb06c66-6c51-5c41-9f11-bdf6f1c098a0",
+      "name": "Maktab Desktop (QA)",
+      "grantTypes": ["authorization_code", "refresh_token", "urn:ietf:params:oauth:grant-type:device_code"],
+      "scopes": ["openid", "profile", "email", "offline_access"],
+      "redirectUris": [
+        "http://127.0.0.1/oauth/callback",
+        "http://[::1]/oauth/callback",
+        "dev.hamzalabs.maktab:/auth/callback"
+      ],
+      "metadata": {
+        "type": "public",
+        "app": "maktab-desktop",
+        "env": "qa"
+      }
+    },
+    {
+      "id": "ecc578cd-3019-536c-bf7b-f60010ed0460",
+      "name": "Maktab Mobile (QA)",
+      "grantTypes": ["authorization_code", "refresh_token"],
+      "scopes": ["openid", "profile", "email", "offline_access"],
+      "redirectUris": [
+        "https://maktab.qa.hamzalabs.dev/app/auth/callback",
+        "dev.hamzalabs.maktab:/auth/callback"
+      ],
+      "metadata": {
+        "type": "public",
+        "app": "maktab-mobile",
+        "env": "qa"
+      }
     }
   ]
 }
