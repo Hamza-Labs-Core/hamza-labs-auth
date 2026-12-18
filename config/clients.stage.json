@@ -27,6 +27,7 @@
       ],
       "metadata": {
         "type": "confidential",
+        "pkce": "required",
         "app": "maktab-web",
         "env": "stage",
         "events": {

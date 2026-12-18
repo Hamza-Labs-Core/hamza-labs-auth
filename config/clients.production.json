@@ -43,6 +43,7 @@
       ],
       "metadata": {
         "type": "confidential",
+        "pkce": "required",
         "app": "maktab-web",
         "env": "production",
         "events": {
@@ -57,6 +58,7 @@
       "grantTypes": ["authorization_code", "refresh_token", "urn:ietf:params:oauth:grant-type:device_code"],
       "scopes": ["openid", "profile", "email", "offline_access"],
       "redirectUris": [
+        "http://127.0.0.1/oauth/callback",
         "http://[::1]/oauth/callback",
         "dev.hamzalabs.maktab:/auth/callback"
       ],

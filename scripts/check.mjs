@@ -114,8 +114,13 @@ for (const [envName, minCount] of [['qa', 3], ['stage', 1], ['production', 2]]) 
   for (const c of list ?? []) {
     need(typeof c.id === 'string' && c.id.length > 0 && typeof c.name === 'string' && c.name.length > 0, `${file}: client requires id and name`);
     need(!('clientSecret' in c) && !('client_secret' in c), `${file}: client ${c.id} must not contain a secret`);
+    if (c.metadata?.type === 'confidential') {
+      need(brand.clients?.confidential?.includes(c.id), `${file}: confidential client ${c.id} must be listed in brand/brand.json clients.confidential`);
+    }
     if (envName === 'production') {
-      need((c.redirectUris ?? []).every((u) => !/localhost|127\.0\.0\.1/.test(u)), `${file}: production client ${c.id} must not allow localhost redirect`);
+      const allowNativeLoopback = c.metadata?.type === 'public' && c.metadata?.app === 'maktab-desktop';
+      const isAllowedNativeLoopback = (u) => allowNativeLoopback && (u === 'http://127.0.0.1/oauth/callback' || u === 'http://[::1]/oauth/callback');
+      need((c.redirectUris ?? []).every((u) => isAllowedNativeLoopback(u) || !/localhost|127\.0\.0\.1|\[::1\]/.test(u)), `${file}: production client ${c.id} must not allow localhost/loopback redirect`);
     }
   }
 }
