@@ -97,6 +97,22 @@
         "app": "maktab-mobile",
         "env": "qa"
       }
+    },
+    {
+      "id": "e5f6a7b8-9c0d-4e1f-a2b3-c4d5e6f7a809",
+      "name": "Mithqal (QA)",
+      "grantTypes": ["authorization_code", "refresh_token"],
+      "scopes": ["openid", "profile", "email"],
+      "redirectUris": [
+        "http://localhost:3187/auth/oidc/callback",
+        "https://api.qa.mithqal.dev/auth/oidc/callback"
+      ],
+      "metadata": {
+        "type": "confidential",
+        "pkce": "required",
+        "app": "mithqal",
+        "env": "qa"
+      }
     }
   ]
 }
