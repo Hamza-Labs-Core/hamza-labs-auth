@@ -30,6 +30,20 @@
         "app": "tamma-desktop",
         "env": "production"
       }
+    },
+    {
+      "id": "f6a7b8c9-0d1e-4f2a-b3c4-d5e6f7a8b910",
+      "name": "Mithqal",
+      "grantTypes": ["authorization_code", "refresh_token"],
+      "scopes": ["openid", "profile", "email"],
+      "redirectUris": [
+        "https://api.mithqal.dev/auth/oidc/callback"
+      ],
+      "metadata": {
+        "type": "confidential",
+        "app": "mithqal",
+        "env": "production"
+      }
     }
   ]
 }
