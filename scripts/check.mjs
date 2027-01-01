@@ -3,8 +3,9 @@
 // consistent and free of secrets or Al Ummah Now bindings.
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const root = new URL('..', import.meta.url).pathname;
+const root = fileURLToPath(new URL('..', import.meta.url));
 const read = (p) => JSON.parse(readFileSync(join(root, p), 'utf8'));
 const problems = [];
 const need = (ok, msg) => { if (!ok) problems.push(msg); };
@@ -105,12 +106,32 @@ for (const envName of ['qa', 'stage', 'production']) {
 }
 
 // Client seeds per environment: valid structure, no secrets.
+const regionalIds = new Set();
 for (const [envName, minCount] of [['qa', 3], ['stage', 1], ['production', 2]]) {
   const file = `config/clients.${envName}.json`;
   need(existsSync(join(root, file)), `${file} is missing`);
   if (!existsSync(join(root, file))) continue;
   const list = read(file)[envName];
   need(Array.isArray(list) && list.length >= minCount, `${file}: expected at least ${minCount} client(s)`);
+  const suffix = envName === 'production' ? '' : `.${envName}`;
+  const web = list.filter(c => /^maktab-web(?:-|$)/.test(c.metadata?.app));
+  need(web.length === 3, `${file}: expected three regional Maktab Web clients`);
+  for (const region of ['me', 'eu', 'us']) {
+    const app = `maktab-web-${region}`;
+    const c = web.find(client => client.metadata.app === app);
+    const label = `${file}: ${app}`;
+    need(c, `${label} missing`);
+    if (!c) continue;
+    const origin = `https://${region}.maktab${suffix}.hamzalabs.dev`;
+    need(!regionalIds.has(c.id) && list.filter(other => other.id === c.id).length === 1, `${label} requires a unique client ID`);
+    regionalIds.add(c.id);
+    need(c.metadata.env === envName && c.metadata.type === 'confidential', `${label} must be confidential in ${envName}`);
+    need(c.metadata.pkce === 'required' && brand.clients.pkceRequired.includes(c.id), `${label} requires PKCE in the seed and brand`);
+    need(c.grantTypes.includes('authorization_code') && c.scopes.includes('openid'), `${label} needs OpenID Connect`);
+    need(c.redirectUris.length === 2 && ['/auth/callback', '/v1/live/callback'].every(path => c.redirectUris.includes(origin + path)),
+      `${label} must use only its own two callbacks`);
+    need(c.metadata.events?.uri === origin + '/auth/oidc/events', `${label} must receive events in its own region`);
+  }
   for (const c of list ?? []) {
     need(typeof c.id === 'string' && c.id.length > 0 && typeof c.name === 'string' && c.name.length > 0, `${file}: client requires id and name`);
     need(!('clientSecret' in c) && !('client_secret' in c), `${file}: client ${c.id} must not contain a secret`);
@@ -135,4 +156,4 @@ for (const f of walk(root)) {
 
 for (const p of problems) console.error(`FAIL ${p}`);
 if (problems.length) process.exit(1);
-console.log('ok   brand, theme package, environments, QA wrangler configs and QA clients are complete');
+console.log('ok   brand, theme package, environments, Wrangler configs and client seeds are complete');
