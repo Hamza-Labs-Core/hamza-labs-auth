@@ -59,11 +59,17 @@ jobs:
         run: |
           printf '\n//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}\n' >> .npmrc
           pnpm install --filter auth... --frozen-lockfile --ignore-scripts
-      - name: Apply the Hamza Labs brand and package the issuer
+      - name: Test regional code exchanges in the branded local Worker
         working-directory: upstream
         run: |
           node scripts/brand/apply.ts --brand ../brand/brand.json --themes ../brand/theme
           cd apps/auth
+          cp "$GITHUB_WORKSPACE/scripts/fixtures/maktab-oidc.test.ts" src/__tests__/
+          cp "$GITHUB_WORKSPACE/config/clients.qa.json" src/__tests__/maktab-clients.json
+          pnpm exec vitest run src/__tests__/maktab-oidc.test.ts
+      - name: Package the tested issuer
+        working-directory: upstream/apps/auth
+        run: |
           cp "$GITHUB_WORKSPACE/config/wrangler/auth.qa.json" wrangler.hamza.json
           pnpm exec wrangler deploy --dry-run --config wrangler.hamza.json --outdir "$RUNNER_TEMP/issuer"
           node "$GITHUB_WORKSPACE/scripts/package-issuer.mjs" "$RUNNER_TEMP/issuer"
