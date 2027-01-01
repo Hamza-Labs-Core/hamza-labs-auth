@@ -34,6 +34,26 @@ come with the first QA deploy. Production is created separately, after QA works.
 
 D1 is changed only through migrations.
 
+### Regional Maktab sign-in
+
+Each environment has one confidential client per region. The KSA, EU and US
+clients accept only their own HTTPS callbacks. The anonymous editor has no
+callback. Desktop and mobile keep their existing registrations.
+
+For an existing database, run `node scripts/check.mjs` and generate a migration
+with `node scripts/register-maktab.mjs qa` (then `stage` and `production` for
+their respective databases). Check the database ID against
+`config/environments.json` and confirm that no Maktab web registration already
+exists before applying the SQL. It inserts all three **disabled** in one
+statement. Never rerun the full bootstrap on an existing database.
+
+Deploy the matching brand build so Auth enforces confidential clients and PKCE.
+Provision each secret independently with the Auth release tooling and the
+regional server's secret store. Verify the matching callback, signed-in session
+and account event handler in QA before rollout. Keep unavailable regions
+disabled. To roll back, disable the affected registration and remove its
+traffic. Never point its callbacks or events at a different region.
+
 ## Email (Resend)
 
 `hamzalabs.dev` already has its Resend records: DKIM at `resend._domainkey`, and MX and SPF on `send.hamzalabs.dev`.
