@@ -47,8 +47,13 @@ callback. Desktop and mobile keep their existing registrations.
    with `node scripts/register-maktab.mjs qa` (then `stage` and `production` for
    their respective databases). Check the database ID against
    `config/environments.json` and confirm that no Maktab web registration already
-   exists before applying the SQL. It inserts all three **disabled** in one
-   statement. Never rerun the full bootstrap on an existing database.
+   exists before applying the SQL. Save the generated SQL as UTF-8 and pass
+   the file to Wrangler with `--file`. Windows PowerShell can strip JSON
+   quotes if the SQL is passed inline. The single statement validates the
+   JSON and inserts all three **disabled**. Read back the grants, scopes,
+   redirect URIs and metadata as JSON and compare them with the environment's
+   seeds. Confirm each row has `enabled = 0` and a null secret hash. Never
+   rerun the full bootstrap on an existing database.
 3. While the registration is disabled, rotate its secret in Auth Admin
    (`POST /admin/clients/:id/rotate`). Transfer the one-time value directly
    to that region's server secret store. The release CLI requires an enabled

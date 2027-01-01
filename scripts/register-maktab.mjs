@@ -9,7 +9,9 @@ const clients = seeds[env].filter(c => /^maktab-web-(me|eu|us)$/.test(c.metadata
 if (clients.length !== 3 || new Set(clients.map(c => c.metadata.app)).size !== 3 ||
     clients.some(c => c.metadata.env !== env)) throw new Error('Check regional client seeds');
 const quote = value => `'${value.replaceAll("'", "''")}'`;
-const json = value => quote(JSON.stringify(value));
+// D1 stores these fields as TEXT. Validate at insertion so damage in transit
+// (such as shell argument quoting) aborts the whole statement.
+const json = value => `json(${quote(JSON.stringify(value))})`;
 const rows = clients.map(c =>
   `(${quote(c.id)}, 'default', ${quote(c.name)}, NULL, ${json(c.grantTypes)}, ${json(c.scopes)}, ${json(c.redirectUris)}, ${json(c.metadata)}, 0, unixepoch() * 1000, unixepoch() * 1000)`
 );
