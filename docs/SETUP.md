@@ -110,12 +110,60 @@ event. No event is enqueued or delivered.
    `(iss, properties.id)` within that client. A verification event carries
    an opaque client ID and cannot identify an account.
 
-This establishes a link for one exchange. It gives no guarantee that the
-OIDC subject stays fixed across role or email changes, refreshes or clients.
-Maktab still needs a durable regional mapping, handling for changed subjects,
-and a receiver with replay and ordering checks. A valid audience alone cannot
-prove the user belongs to that region. Keep delivery off pending the issuer
-filtering and end-to-end checks in step 4 above.
+This establishes a link for one exchange. The subject is not a durable account
+identifier (see the next section). Maktab still needs a durable regional mapping,
+handling for changed subjects, and a receiver with replay and ordering checks.
+A valid audience alone cannot prove the user belongs to that region. Keep
+delivery off pending the issuer filtering and end-to-end checks in step 4 above.
+
+### Subject changes on the pinned QA issuer
+
+**The OIDC subject is not stable.** OpenAuth 1.7.1 derives it from a hash of
+the account's properties at each new authorization. These include the account
+ID, email, tenant, roles and permissions. The same test file records this for
+each regional client with password sign-ins and synthetic accounts:
+
+| Event | `sub` | Access token `properties.id` |
+|---|---|---|
+| New authorization, account unchanged | same | same |
+| New authorization after an email change | **changes** | same |
+| New authorization after a role is added | **changes** | same |
+| New authorization after that role is removed | returns to the earlier value | same |
+| Refresh after an email change, or a role is added or removed | keeps the value from its sign-in | same |
+| Another account takes the released email | a different value | the other account's ID |
+| Same unchanged account at the ME, EU and US clients | same at all three | same |
+
+A refreshed access token carries current roles but still has the email from the
+original sign-in. After a role is removed, a session from before the removal
+loses it at its next refresh but keeps its subject. An access token issued
+earlier still lists the role until it expires. One account can therefore have
+several valid sessions with different subjects at the same time.
+
+For the KSA, EU and US mappings:
+
+- Key the account on the verified `(iss, properties.id)` within each regional
+  client. Account events use this ID too. Several subjects can belong to one
+  account, so do not require one subject per account.
+- **An account ID identifies, it does not authorize.** A matching
+  `properties.id` alone grants no access and no regional membership. Maktab
+  must check both against its own regional records, separately from the link.
+  A subject, email or token role does not replace that check.
+- Do not read a new subject as a new account, or as proof of an existing one.
+  An ID token alone cannot tell a changed account from a different person.
+- **Automatic reassignment stays disallowed.** Never move a stored subject or
+  regional account to a different `properties.id`, and never match by email.
+  A released address can belong to someone else, as the test shows. If a stored
+  subject arrives with a different `properties.id`, refuse the sign-in and
+  review it.
+- The three clients receive the same subject for an unchanged account. Neither
+  the subject nor the account ID shows which region holds the user's data.
+  Keep the region in Maktab's own record and never copy a mapping between
+  regions because the identifiers match.
+
+The test changes the email through the issuer's user service and the role in
+local D1. It does not cover the admin routes, passkeys, silent sign-on, account
+deletion and restoration, stage, production or live QA. Recheck this table
+whenever the OpenAuth pin changes.
 
 ## Email (Resend)
 
