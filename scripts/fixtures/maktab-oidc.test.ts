@@ -2,17 +2,19 @@
 // Worker's test directory. All requests go straight to its local fetch handler.
 import { beforeAll, expect, it } from 'vitest';
 import { createExecutionContext, env, waitOnExecutionContext } from 'cloudflare:test';
-import { base64url, createLocalJWKSet, jwtVerify } from 'jose';
+import { base64url, createLocalJWKSet, jwtVerify, type JWTVerifyOptions } from 'jose';
 import { hashClientSecret } from '@al-ummah-now/openauth';
 import { ScryptHasher } from '@al-ummah-now/openauth/provider/password';
 import { Storage } from '@al-ummah-now/openauth/storage/storage';
 import worker from '../index';
-import { CloudflarePatchedStorage } from '../storage/cloudflare-patched';
+import { signSet } from '../account-events/set';
+import { authStorage } from '../storage/auth-storage';
 import { setupDatabase } from '../test-setup';
 import seeds from './maktab-clients.json';
 
 const local = 'http://localhost:3301';
 const bindings = env as unknown as Env;
+const userId = 'usr_maktab_regional';
 const email = 'maktab-regional@example.com';
 const password = crypto.randomUUID() + 'Ab!';
 const clients = seeds.qa.filter(c => c.metadata.app?.startsWith('maktab-web-'));
@@ -25,12 +27,16 @@ beforeAll(async () => {
   await bindings.AUTH_DB.prepare(`INSERT OR IGNORE INTO rbac_roles
     (id, name, tenant_id, created_at, updated_at) VALUES ('role_member', 'Member', 'default', ?, ?)`)
     .bind(Date.now(), Date.now()).run();
-  const storage = CloudflarePatchedStorage({ namespace: bindings.AUTH_STORAGE });
-  await Storage.set(storage, ['email', email, 'password'], await ScryptHasher().hash(password));
+  // Give the event signer an independent account ID, never one copied from a token.
+  await bindings.AUTH_DB.prepare(`INSERT INTO users (id, tenant_id, email, created_at, updated_at)
+    VALUES (?, 'default', ?, ?, ?)`).bind(userId, email, Date.now(), Date.now()).run();
+  await bindings.AUTH_DB.prepare(`INSERT INTO rbac_user_roles (user_id, role_id, tenant_id, assigned_at, assigned_by)
+    VALUES (?, 'role_member', 'default', ?, 'test')`).bind(userId, Date.now()).run();
+  await Storage.set(authStorage(bindings), ['email', email, 'password'], await ScryptHasher().hash(password));
 });
 
 for (const client of clients) {
-  it(`returns a signed ID token for ${client.name} on the live callback`, async () => {
+  it(`binds the signed ID token to an account event for ${client.name} on the live callback`, async () => {
     const secret = crypto.randomUUID();
     const callback = client.redirectUris.find(uri => uri.endsWith('/v1/live/callback'))!;
     const now = Date.now();
@@ -89,17 +95,62 @@ for (const client of clients) {
     expect(exchange.status).toBe(200);
     const tokens = await exchange.json<{ id_token: string; access_token: string }>();
     expect(typeof tokens.id_token).toBe('string');
+    expect(typeof tokens.access_token).toBe('string');
     const keys = createLocalJWKSet(await (await request('/.well-known/jwks.json')).json());
-    const { payload } = await jwtVerify(tokens.id_token, keys, {
-      issuer: local, audience: client.id, algorithms: ['ES256'], maxTokenAge: '5m',
-      requiredClaims: ['sub', 'iat', 'exp', 'auth_time', 'sid', 'amr', 'nonce'],
+    async function verifyRegional(token: string, options: JWTVerifyOptions) {
+      const verify = (audience: string) => jwtVerify(token, keys, {
+        ...options, issuer: local, audience, algorithms: ['ES256'],
+      });
+      const verified = await verify(client.id);
+      // JOSE also accepts an array containing the audience. Require this client alone.
+      expect(verified.payload.aud).toBe(client.id);
+      for (const other of clients) {
+        if (other.id === client.id) continue;
+        await expect(verify(other.id)).rejects.toMatchObject({
+          code: 'ERR_JWT_CLAIM_VALIDATION_FAILED', claim: 'aud',
+        });
+      }
+      return verified;
+    }
+
+    const { payload } = await verifyRegional(tokens.id_token, {
+      maxTokenAge: '5m',
+      requiredClaims: ['sub', 'iat', 'exp', 'auth_time', 'sid', 'amr', 'nonce', 'azp', 'at_hash'],
     });
     expect(payload.nonce).toBe(nonce);
     expect(payload.azp).toBe(client.id);
     expect(payload.amr).toContain('pwd');
     expect(payload.sid).toEqual(expect.stringMatching(/.+/));
     expect(payload.sub).toEqual(expect.stringMatching(/.+/));
+    expect(payload.sub).not.toContain('@');
+    expect(payload.sub).not.toBe(userId);
     expect(payload.at_hash).toBe(base64url.encode((await digest(tokens.access_token)).slice(0, 16)));
     expect(payload).not.toHaveProperty('email');
+
+    const { payload: access } = await verifyRegional(tokens.access_token, {
+      requiredClaims: ['sub', 'exp', 'mode', 'type', 'client_id', 'properties'],
+    });
+    expect(access.mode).toBe('access');
+    expect(access.type).toBe('user');
+    expect(access.client_id).toBe(client.id);
+    expect(access.sub).toBe(payload.sub);
+    expect(access.properties).toHaveProperty('id', userId);
+
+    // Use the Worker's signing storage directly. No queue, webhook or account change.
+    const set = await signSet(authStorage(bindings), {
+      issuer: local, clientId: client.id, userId, jti: crypto.randomUUID(), seq: 1,
+      type: 'account-disabled', reason: 'deleted', at: Date.now(),
+    });
+    const { protectedHeader, payload: event } = await verifyRegional(set, {
+      typ: 'secevent+jwt', requiredClaims: ['iat', 'jti', 'events', 'sub_id'],
+    });
+    expect(protectedHeader.typ).toBe('secevent+jwt');
+    expect(event.events).toEqual({
+      'https://schemas.openid.net/secevent/risc/event-type/account-disabled': { reason: 'deleted' },
+    });
+    expect(event.sub_id).toEqual({ format: 'iss_sub', iss: access.iss, sub: userId });
+    expect(event).not.toHaveProperty('sub');
+    expect(event).not.toHaveProperty('email');
+    expect(JSON.stringify(event)).not.toContain('@');
   }, 20_000);
 }

@@ -76,6 +76,39 @@ callback. Desktop and mobile keep their existing registrations.
    before stage and production. To roll back, disable the affected
    registration and remove its traffic.
 
+### Linking a regional sign-in to an account event
+
+The QA contract in `scripts/fixtures/maktab-oidc.test.ts` covers the ME, EU and
+US password code exchanges with `openid` on issuer `410eff9c` and OpenAuth
+1.7.1. The Worker runs locally. Each test seeds a known D1 user and calls
+the issuer's `signSet` directly with that user ID for an `account-disabled`
+event. No event is enqueued or delivered.
+
+1. Verify the ID and access token signatures against the configured issuer's
+   JWKS (ES256). Check the exact issuer, expiry and single regional client
+   `aud` on both. Check the ID token's nonce and `azp` for this sign-in.
+   Require a user access token (`mode=access`, `type=user`) with the same
+   client in `client_id` and the same nonempty `sub` as the ID token. For
+   ES256, `at_hash` in the ID token must equal the unpadded base64url encoding
+   of the first 16 bytes of SHA-256 of the exact returned access token.
+2. For this regional client, associate the verified ID token's `(iss, sub)`
+   with the access token's `(iss, properties.id)`. The latter ID is the Auth
+   user row ID. The OIDC subject differs from it in these exchanges. Treat
+   the subject as opaque. The access token can carry email in its properties.
+   Never use email as the link or retain the bearer token for this lookup.
+3. Independently verify the event signature, protected `typ=secevent+jwt`,
+   issuer, exact regional client audience and expected event type. Match
+   `sub_id.format=iss_sub` and `(sub_id.iss, sub_id.sub)` to the stored
+   `(iss, properties.id)` within that client. A verification event carries
+   an opaque client ID and cannot identify an account.
+
+This establishes a link for one exchange. It gives no guarantee that the
+OIDC subject stays fixed across role or email changes, refreshes or clients.
+Maktab still needs a durable regional mapping, handling for changed subjects,
+and a receiver with replay and ordering checks. A valid audience alone cannot
+prove the user belongs to that region. Keep delivery off pending the issuer
+filtering and end-to-end checks in step 4 above.
+
 ## Email (Resend)
 
 `hamzalabs.dev` already has its Resend records: DKIM at `resend._domainkey`, and MX and SPF on `send.hamzalabs.dev`.
