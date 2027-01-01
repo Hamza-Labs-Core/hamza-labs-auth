@@ -34,6 +34,38 @@ come with the first QA deploy. Production is created separately, after QA works.
 
 D1 is changed only through migrations.
 
+### Regional Maktab sign-in
+
+Each environment has one confidential client per region. The KSA, EU and US
+clients accept only their own HTTPS callbacks. The anonymous editor has no
+callback. Desktop and mobile keep their existing registrations.
+
+1. Deploy the matching brand build first so Auth enforces confidential clients
+   and PKCE. The old shared IDs stay protected during the transition. Never
+   reuse their secrets or redirect local development to a regional client.
+2. For an existing database, run `node scripts/check.mjs` and generate a migration
+   with `node scripts/register-maktab.mjs qa` (then `stage` and `production` for
+   their respective databases). Check the database ID against
+   `config/environments.json` and confirm that no Maktab web registration already
+   exists before applying the SQL. It inserts all three **disabled** in one
+   statement. Never rerun the full bootstrap on an existing database.
+3. While the registration is disabled, rotate its secret in Auth Admin
+   (`POST /admin/clients/:id/rotate`). Transfer the one-time value directly
+   to that region's server secret store. The release CLI requires an enabled
+   client and cannot perform this first provisioning step.
+4. Account event delivery is **off**. The server does not yet implement the
+   receiver. Once that region verifies signed events at `/auth/oidc/events`
+   and returns 202, add its exact URL to `ACCOUNT_EVENT_WEBHOOK_URLS` in the
+   corresponding Auth Worker and update the CI allowlist check. Never point
+   callbacks or events at a different region.
+5. After checking the server has the matching secret and callbacks, enable
+   only that client in a migration guarded by `WHERE tenant_id = 'default'
+   AND id = '<regional client ID>' AND enabled = 0 AND length(client_secret_hash) > 0`.
+   Set `enabled = 1` and `updated_at = unixepoch() * 1000`. Require one changed
+   row. Verify callback, signed-in session and account event delivery in QA
+   before stage and production. To roll back, disable the affected
+   registration and remove its traffic.
+
 ## Email (Resend)
 
 `hamzalabs.dev` already has its Resend records: DKIM at `resend._domainkey`, and MX and SPF on `send.hamzalabs.dev`.
