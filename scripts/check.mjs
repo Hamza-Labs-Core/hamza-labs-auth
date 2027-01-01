@@ -106,13 +106,20 @@ for (const envName of ['qa', 'stage', 'production']) {
 }
 
 // Client seeds per environment: valid structure, no secrets.
-const regionalIds = new Set();
+const ids = new Set([brand.clients.profile, brand.clients.admin]);
+const sameSet = (actual, expected) => Array.isArray(actual) && actual.length === expected.length &&
+  expected.every(value => actual.includes(value));
 for (const [envName, minCount] of [['qa', 3], ['stage', 1], ['production', 2]]) {
   const file = `config/clients.${envName}.json`;
   need(existsSync(join(root, file)), `${file} is missing`);
   if (!existsSync(join(root, file))) continue;
   const list = read(file)[envName];
   need(Array.isArray(list) && list.length >= minCount, `${file}: expected at least ${minCount} client(s)`);
+  const names = new Set();
+  const hooks = read(`config/wrangler/auth.${envName}.json`).vars.ACCOUNT_EVENT_WEBHOOK_URLS;
+  // The regional servers do not serve the event endpoint yet. Change this
+  // alongside the receiver rollout, one tested origin at a time.
+  need(!hooks?.includes('.maktab.'), `${file}: Maktab event delivery is not ready`);
   const suffix = envName === 'production' ? '' : `.${envName}`;
   const web = list.filter(c => /^maktab-web(?:-|$)/.test(c.metadata?.app));
   need(web.length === 3, `${file}: expected three regional Maktab Web clients`);
@@ -123,16 +130,21 @@ for (const [envName, minCount] of [['qa', 3], ['stage', 1], ['production', 2]]) 
     need(c, `${label} missing`);
     if (!c) continue;
     const origin = `https://${region}.maktab${suffix}.hamzalabs.dev`;
-    need(!regionalIds.has(c.id) && list.filter(other => other.id === c.id).length === 1, `${label} requires a unique client ID`);
-    regionalIds.add(c.id);
     need(c.metadata.env === envName && c.metadata.type === 'confidential', `${label} must be confidential in ${envName}`);
     need(c.metadata.pkce === 'required' && brand.clients.pkceRequired.includes(c.id), `${label} requires PKCE in the seed and brand`);
-    need(c.grantTypes.includes('authorization_code') && c.scopes.includes('openid'), `${label} needs OpenID Connect`);
+    need(sameSet(c.grantTypes, ['authorization_code', 'refresh_token', 'client_credentials']), `${label} has unexpected grants`);
+    need(sameSet(c.scopes, ['openid', 'profile', 'email', 'account-events:receive']), `${label} has unexpected scopes`);
+    need(sameSet(c.metadata.events?.types, ['account-disabled', 'account-enabled', 'account-purged', 'verification']),
+      `${label} has unexpected event types`);
     need(c.redirectUris.length === 2 && ['/auth/callback', '/v1/live/callback'].every(path => c.redirectUris.includes(origin + path)),
       `${label} must use only its own two callbacks`);
     need(c.metadata.events?.uri === origin + '/auth/oidc/events', `${label} must receive events in its own region`);
   }
   for (const c of list ?? []) {
+    need(!ids.has(c.id), `${file}: duplicate client ID ${c.id}`);
+    ids.add(c.id);
+    need(!names.has(c.name), `${file}: duplicate client name ${c.name}`);
+    names.add(c.name);
     need(typeof c.id === 'string' && c.id.length > 0 && typeof c.name === 'string' && c.name.length > 0, `${file}: client requires id and name`);
     need(!('clientSecret' in c) && !('client_secret' in c), `${file}: client ${c.id} must not contain a secret`);
     if (c.metadata?.type === 'confidential') {

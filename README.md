@@ -36,7 +36,7 @@ the Auth code comes in pinned by version, so a fix reaches both deployments with
 | `config/wrangler/*.{qa,stage,production}.json` | Wrangler configs for the four Workers across QA, Stage and Production (plain Worker secrets, no Secrets Store bindings). |
 | `config/clients.{qa,stage,production}.json` | Extra OAuth clients per environment (Auth Admin QA/Stage, Tamma Desktop Web & Desktop, Maktab Web, Desktop & Mobile), no secrets. |
 | `docs/SETUP.md` | Resources, DNS, secret names and the release flow. |
-| `scripts/check.mjs` | CI: the brand, theme, environments, QA wrangler configs and QA clients are complete, and nothing secret is committed. |
+| `scripts/check.mjs` | CI checks the brand, theme, Wrangler configuration and client registrations across QA, stage and production. |
 
 ## Status
 

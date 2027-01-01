@@ -6,7 +6,8 @@ const env = process.argv[2];
 if (!['qa', 'stage', 'production'].includes(env)) throw new Error('Expected qa, stage or production');
 const seeds = JSON.parse(readFileSync(new URL(`../config/clients.${env}.json`, import.meta.url), 'utf8'));
 const clients = seeds[env].filter(c => /^maktab-web-(me|eu|us)$/.test(c.metadata?.app));
-if (clients.length !== 3 || clients.some(c => c.metadata.env !== env)) throw new Error('Check regional client seeds');
+if (clients.length !== 3 || new Set(clients.map(c => c.metadata.app)).size !== 3 ||
+    clients.some(c => c.metadata.env !== env)) throw new Error('Check regional client seeds');
 const quote = value => `'${value.replaceAll("'", "''")}'`;
 const json = value => quote(JSON.stringify(value));
 const rows = clients.map(c =>
