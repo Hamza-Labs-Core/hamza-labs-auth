@@ -24,6 +24,13 @@ for (const env of ['qa', 'stage', 'production']) {
         id TEXT PRIMARY KEY, tenant_id TEXT, name TEXT, client_secret_hash TEXT,
         grant_types TEXT, scopes TEXT, redirect_uris TEXT, metadata TEXT,
         enabled INTEGER, created_at INTEGER, updated_at INTEGER, UNIQUE(tenant_id, name))`);
+      // Windows PowerShell can strip embedded double quotes when SQL is
+      // passed as a command argument. A damaged last row must abort all three.
+      const lastRow = result.stdout.lastIndexOf('\n  (');
+      assert.ok(lastRow > 0);
+      const damaged = result.stdout.slice(0, lastRow) + result.stdout.slice(lastRow).replaceAll('"', '');
+      assert.throws(() => db.exec(damaged), /malformed JSON/i);
+      assert.equal(db.prepare('SELECT count(*) AS n FROM oauth_clients').get().n, 0);
       db.exec(result.stdout);
       const rows = db.prepare('SELECT * FROM oauth_clients').all();
       assert.equal(rows.length, 3);
