@@ -67,12 +67,18 @@ jobs:
           cp "$GITHUB_WORKSPACE/config/wrangler/auth.qa.json" wrangler.hamza.json
           pnpm exec wrangler deploy --dry-run --config wrangler.hamza.json --outdir "$RUNNER_TEMP/issuer"
           node "$GITHUB_WORKSPACE/scripts/package-issuer.mjs" "$RUNNER_TEMP/issuer"
-          pnpm exec wrangler deploy --dry-run --config "$RUNNER_TEMP/issuer/wrangler.json"
+          # Preserve the assets directory even when branding removes every tile.
+          archive="$RUNNER_TEMP/hamza-labs-auth-qa.tar.gz"
+          tar -C "$RUNNER_TEMP/issuer" -czf "$archive" .
+          mkdir "$RUNNER_TEMP/extracted"
+          tar -xzf "$archive" -C "$RUNNER_TEMP/extracted"
+          test -d "$RUNNER_TEMP/extracted/public"
+          pnpm exec wrangler deploy --dry-run --config "$RUNNER_TEMP/extracted/wrangler.json"
       - name: Retain the tested QA package for manual rollout
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: hamza-labs-auth-qa-${{ github.sha }}
-          path: ${{ runner.temp }}/issuer
+          path: ${{ runner.temp }}/hamza-labs-auth-qa.tar.gz
           if-no-files-found: error
           retention-days: 7

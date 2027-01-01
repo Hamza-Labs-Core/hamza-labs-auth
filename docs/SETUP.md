@@ -75,15 +75,42 @@ records.
 ## Release flow (QA)
 
 The `issuer` CI job builds the QA Auth Worker from the pinned source and
-checks that it contains all nine regional Maktab client IDs. Only a push to
+checks the confidential and PKCE lists for the nine regional Maktab client IDs
+and all three legacy IDs. It runs a second dry run from the extracted archive
+so the empty assets directory is covered. Only a push to
 `main` publishes the `hamza-labs-auth-qa-<commit>` build artifact. This does
 not deploy the Worker or run migrations.
 
 For a QA issuer update, select the artifact from the successful run on the
-reviewed merge commit. Check its Worker name, bindings and routes against
-`config/wrangler/auth.qa.json` and record the current deployment for rollback.
-From the extracted directory run `wrangler deploy --config wrangler.json` with
-the QA account selected. Check discovery and a sign-in before proceeding.
+reviewed merge commit. Unzip the GitHub artifact in a clean directory. With
+the QA account selected and Wrangler ~4.166.0, prepare the package and record
+the current deployment and version ID for rollback.
+
+```bash
+mkdir issuer
+tar -xzf hamza-labs-auth-qa.tar.gz -C issuer
+cd issuer
+test -d public
+wrangler deployments list --name hamza-labs-auth-qa
+curl -fsS 'https://auth.qa.hamzalabs.dev/health?deep=1'
+```
+
+Compare the name, bindings, variables and routes to `config/wrangler/auth.qa.json`.
+Confirm the QA secrets are provisioned and the current health checks pass.
+Deploy with `wrangler deploy --config wrangler.json`. Repeat the health request.
+Require `status` to be `ok`, environment `qa`, issuer `https://auth.qa.hamzalabs.dev`
+and version equal to the newly deployed version ID. Check discovery and a QA
+sign-in before proceeding.
+
+**Rollback order matters.** Before reverting to an issuer without the regional
+client policies, stop regional traffic and disable every affected QA client
+in `oauth_clients` for tenant `default` using the IDs in `config/clients.qa.json`.
+Verify that every registered regional client has `enabled = 0`. Older versions
+cannot enforce the new client authentication and PKCE requirements. Only then
+run `wrangler rollback <previous-version-id> --name hamza-labs-auth-qa`.
+Recheck deployments, deep health, discovery and QA sign-in. For versions
+predating the metadata binding, verify the version through the deployments list.
+
 This package is only for QA. The steps below cover initial setup.
 
 1. Pin a commit or release tag of `Al-Ummah-Now/AlUmmahNowAuth` in `config/environments.json`.
