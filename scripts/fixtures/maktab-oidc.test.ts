@@ -250,12 +250,21 @@ for (const client of clients) {
     expect([...promoted.properties.roles].sort()).toEqual(['Member', 'Regional Reviewer']);
     expect([original.id.sub, renamed.id.sub]).not.toContain(promoted.id.sub);
 
-    // Undoing the role change brings the earlier subject back.
     await bindings.AUTH_DB.prepare('DELETE FROM rbac_user_roles WHERE user_id = ? AND role_id = ?')
       .bind(account, 'role_regional_reviewer').run();
+
+    // Refresh the promoted session before any new authorization. It loses the role
+    // and keeps the subject it got while promoted.
+    const afterRemoval = await refresh(client, promoted.tokens);
+    expect(afterRemoval.properties).toMatchObject({ id: account, email: newEmail, roles: ['Member'] });
+    expect(afterRemoval.id.sub).toBe(promoted.id.sub);
+    expect(afterRemoval.id.sid).toBe(promoted.id.sid);
+
+    // A new authorization brings back the subject from before the promotion.
     const demoted = await signIn(client, newEmail);
     expect(demoted.properties).toMatchObject({ id: account, roles: ['Member'] });
     expect(demoted.id.sub).toBe(renamed.id.sub);
+    expect(demoted.id.sub).not.toBe(afterRemoval.id.sub);
 
     // Another account takes the released address. To a server that looks only at the
     // email or at an unknown subject, this would pass for the first account.

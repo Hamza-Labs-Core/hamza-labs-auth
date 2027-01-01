@@ -129,19 +129,25 @@ each regional client with password sign-ins and synthetic accounts:
 | New authorization after an email change | **changes** | same |
 | New authorization after a role is added | **changes** | same |
 | New authorization after that role is removed | returns to the earlier value | same |
-| Refresh after an email or role change | keeps the value from its sign-in | same |
+| Refresh after an email change, or a role is added or removed | keeps the value from its sign-in | same |
 | Another account takes the released email | a different value | the other account's ID |
 | Same unchanged account at the ME, EU and US clients | same at all three | same |
 
 A refreshed access token carries current roles but still has the email from the
-original sign-in. One account can therefore have several valid sessions with
-different subjects at the same time.
+original sign-in. After a role is removed, a session from before the removal
+loses it at its next refresh but keeps its subject. An access token issued
+earlier still lists the role until it expires. One account can therefore have
+several valid sessions with different subjects at the same time.
 
 For the KSA, EU and US mappings:
 
 - Key the account on the verified `(iss, properties.id)` within each regional
   client. Account events use this ID too. Several subjects can belong to one
   account, so do not require one subject per account.
+- **An account ID identifies, it does not authorize.** A matching
+  `properties.id` alone grants no access and no regional membership. Maktab
+  must check both against its own regional records, separately from the link.
+  A subject, email or token role does not replace that check.
 - Do not read a new subject as a new account, or as proof of an existing one.
   An ID token alone cannot tell a changed account from a different person.
 - **Automatic reassignment stays disallowed.** Never move a stored subject or
