@@ -74,6 +74,18 @@ records.
 
 ## Release flow (QA)
 
+The `issuer` CI job builds the QA Auth Worker from the pinned source and
+checks that it contains all nine regional Maktab client IDs. Only a push to
+`main` publishes the `hamza-labs-auth-qa-<commit>` build artifact. This does
+not deploy the Worker or run migrations.
+
+For a QA issuer update, select the artifact from the successful run on the
+reviewed merge commit. Check its Worker name, bindings and routes against
+`config/wrangler/auth.qa.json` and record the current deployment for rollback.
+From the extracted directory run `wrangler deploy --config wrangler.json` with
+the QA account selected. Check discovery and a sign-in before proceeding.
+This package is only for QA. The steps below cover initial setup.
+
 1. Pin a commit or release tag of `Al-Ummah-Now/AlUmmahNowAuth` in `config/environments.json`.
 2. In that checkout, swap in the Hamza Labs brand and theme:
    ```bash
