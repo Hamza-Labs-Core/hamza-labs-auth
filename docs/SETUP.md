@@ -59,7 +59,12 @@ callback. Desktop and mobile keep their existing registrations.
    to that region's server secret store. The release CLI requires an enabled
    client and cannot perform this first provisioning step.
 4. Account event delivery is **off**. The server does not yet implement the
-   receiver. Once that region verifies signed events at `/auth/oidc/events`
+   receiver. The pinned issuer also sends events to every eligible subscriber
+   of a given event type. Before allowing delivery, require a verified
+   relationship between the account and destination client when queueing and
+   delivering each account change. Check that the regional account and event
+   refer to the same identity across role or email changes. A client-specific
+   verification event alone cannot prove this. Once the region verifies signed events at `/auth/oidc/events`
    and returns 202, add its exact URL to `ACCOUNT_EVENT_WEBHOOK_URLS` in the
    corresponding Auth Worker and update the CI allowlist check. Never point
    callbacks or events at a different region.
@@ -78,6 +83,19 @@ They sit beside the Proton Mail records (apex MX, SPF and DKIM), which stay as t
 records.
 
 ## Release flow (QA)
+
+The pinned source uses OpenAuth 1.3.0, which does not return an ID token.
+For the QA package only, apply `git -C upstream apply ../config/qa-openauth.patch`
+before the frozen install in a clean checkout. This pins OpenAuth 1.7.1 using
+the registry URL and integrity from AlUmmahNowAuth commit
+`b32c7363e1828f73f819c998286ac9d5f4e226b1`. The patch changes dependency
+versions only. Updating the entire issuer requires a separate schema review.
+Remove the patch when the pinned source includes the compatible library.
+
+CI exercises the branded Worker with local test storage and synthetic accounts.
+It verifies a signed ID token for each regional QA callback, including nonce,
+audience, authentication time, method, session ID and access token binding.
+These tests do not enable live registrations or establish regional hosting.
 
 The `issuer` CI job builds the QA Auth Worker from the pinned source and
 checks the confidential and PKCE lists for the nine regional Maktab client IDs

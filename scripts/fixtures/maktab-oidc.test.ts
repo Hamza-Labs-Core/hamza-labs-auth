@@ -22,6 +22,9 @@ const digest = async (text: string) =>
 beforeAll(async () => {
   expect(clients).toHaveLength(3);
   await setupDatabase();
+  await bindings.AUTH_DB.prepare(`INSERT OR IGNORE INTO rbac_roles
+    (id, name, tenant_id, created_at, updated_at) VALUES ('role_member', 'Member', 'default', ?, ?)`)
+    .bind(Date.now(), Date.now()).run();
   const storage = CloudflarePatchedStorage({ namespace: bindings.AUTH_STORAGE });
   await Storage.set(storage, ['email', email, 'password'], await ScryptHasher().hash(password));
 });
