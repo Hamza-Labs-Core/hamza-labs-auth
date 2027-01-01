@@ -91,6 +91,14 @@ event. No event is enqueued or delivered.
    client in `client_id` and the same nonempty `sub` as the ID token. For
    ES256, `at_hash` in the ID token must equal the unpadded base64url encoding
    of the first 16 bytes of SHA-256 of the exact returned access token.
+   Both tokens carry the protected header `typ=JWT`. OpenAuth 1.7.1 sets it
+   as a constant for every access token and does not use the RFC 9068
+   `at+jwt` type. Require exactly `JWT` on the access token. The header cannot
+   tell an access token from an ID token, so the `mode`, `type` and `client_id`
+   checks above remain mandatory. It does separate both from account events
+   (`secevent+jwt`). The test covers this only for the pinned QA library and
+   these code exchanges. Stage, production and live QA are unverified. Recheck
+   the value whenever the OpenAuth pin changes.
 2. For this regional client, associate the verified ID token's `(iss, sub)`
    with the access token's `(iss, properties.id)`. The latter ID is the Auth
    user row ID. The OIDC subject differs from it in these exchanges. Treat
