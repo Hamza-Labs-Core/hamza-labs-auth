@@ -113,10 +113,11 @@ for (const client of clients) {
       return verified;
     }
 
-    const { payload } = await verifyRegional(tokens.id_token, {
+    const { payload, protectedHeader: idHeader } = await verifyRegional(tokens.id_token, {
       maxTokenAge: '5m',
       requiredClaims: ['sub', 'iat', 'exp', 'auth_time', 'sid', 'amr', 'nonce', 'azp', 'at_hash'],
     });
+    expect(idHeader.typ).toBe('JWT');
     expect(payload.nonce).toBe(nonce);
     expect(payload.azp).toBe(client.id);
     expect(payload.amr).toContain('pwd');
@@ -127,9 +128,12 @@ for (const client of clients) {
     expect(payload.at_hash).toBe(base64url.encode((await digest(tokens.access_token)).slice(0, 16)));
     expect(payload).not.toHaveProperty('email');
 
-    const { payload: access } = await verifyRegional(tokens.access_token, {
+    const { payload: access, protectedHeader: accessHeader } = await verifyRegional(tokens.access_token, {
       requiredClaims: ['sub', 'exp', 'mode', 'type', 'client_id', 'properties'],
     });
+    // OpenAuth 1.7.1 signs access tokens as plain JWT, not RFC 9068 at+jwt. JOSE's typ
+    // option ignores case and an application/ prefix, so compare the exact header.
+    expect(accessHeader.typ).toBe('JWT');
     expect(access.mode).toBe('access');
     expect(access.type).toBe('user');
     expect(access.client_id).toBe(client.id);
